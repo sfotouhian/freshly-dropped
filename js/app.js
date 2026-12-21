@@ -71,7 +71,7 @@ const $=s=>document.querySelector(s), app=$('#app');
 try{localStorage.removeItem('fd-state')}catch(e){}
 const KEY='fd-state-v2',toArr=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,[...v]]));
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d){for(const k of ['saved','done','basket'])S[k]=new Set(d[k]);
- for(const k in d.have)S.have[k]=new Set(d.have[k]);for(const k in d.f)S.f[k]=new Set(d.f[k]);Object.assign(S.serv,d.serv);S.list=d.list;
+ for(const k in d.have)S.have[k]=new Set(d.have[k]);for(const k in d.f)S.f[k]=new Set(d.f[k].map(v=>v==='≤ 20 min'?'Under 20 min':v));Object.assign(S.serv,d.serv);S.list=d.list;
  for(const k of ['basketOpen','listBy','q','page','sort','fav','lastShop','rated','favSort','news','units','lastAcct'])if(k in d)S[k]=d[k];if(d.order)Object.assign(S.order,d.order);if(d.acct){Object.assign(S.acct,d.acct);S.acct.prefs={...{diet:[],allergy:[],useFilters:true},...d.acct.prefs}}}}catch(e){}
 for(const id in FULL){S.serv[id]=S.serv[id]||4;S.have[id]=S.have[id]||new Set()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,saved:[...S.saved],done:[...S.done],basket:[...S.basket],have:toArr(S.have),f:toArr(S.f)}))}catch(e){}}
@@ -94,7 +94,7 @@ function toast(msg,icon='tick',act,fn){const t=$('#toast');t.querySelector('.st'
 function hideToast(){$('#toast').classList.remove('show')}
 
 /* ---------- Home ---------- */
-const PICKS=[['≤ 20 minutes','Dinner before the kettle cools','clock','var(--sunny)','time','≤ 20 min'],['Beginner','Step photos for every move','star','var(--lime)','skill','Beginner'],
+const PICKS=[['Under 20 minutes','Dinner before the kettle cools','clock','var(--sunny)','time','Under 20 min'],['Beginner','Step photos for every move','star','var(--lime)','skill','Beginner'],
  ['Family table','Kid-approved, serves 4','user','var(--pink)','q','family'],["Chef's challenge",'New techniques to level up','grid','var(--lilac)','skill',"Chef's challenge"]];
 function home(){return `
 <section class="wrap"><div class="hero">
@@ -119,10 +119,10 @@ function home(){return `
   .map(s=>`<div class="step"><span class="bub" style="background:${s[3]}">${ic(s[0])}</span><div><div class="h3">${s[1]}</div><p class="cap muted">${s[2]}</p></div></div>`).join('')}</div></section>`}
 
 /* ---------- Recipes (search & filter) ---------- */
-const G=[['meal','Meal type',['Breakfast','Lunch','Dinner','Snack']],['time','Cooking time',['≤ 20 min','20–40 min','40+ min']],['diet','Dietary',['Vegetarian','Vegan','Gluten-free','Dairy-free']],
+const G=[['meal','Meal type',['Breakfast','Lunch','Dinner','Snack']],['time','Cooking time',['Under 20 min','20–40 min','40+ min']],['diet','Dietary',['Vegetarian','Vegan','Gluten-free','Dairy-free']],
  ['cuisine','Cuisine',['Italian','Mexican','Asian','Indian','Middle Eastern']],['skill','Skill',['Beginner','Confident',"Chef's challenge"]],['ing','Ingredients',['Lemon','Tomato','Spinach','Egg','Chicken','Salmon','Feta','Chickpeas','Peas']]];
 const fit={meal:(r,v)=>r.meal===v,cuisine:(r,v)=>r.cuisine===v,skill:(r,v)=>r.skill===v,ing:(r,v)=>r.ings.includes(v.toLowerCase()),
- time:(r,v)=>v[0]==='≤'?r.min<=20:v[0]==='2'?r.min>20&&r.min<=40:r.min>40,
+ time:(r,v)=>v[0]==='U'?r.min<=20:v[0]==='2'?r.min>20&&r.min<=40:r.min>40,
  diet:(r,v)=>({Vegetarian:r.veg,Vegan:r.vegan,'Gluten-free':r.gf,'Dairy-free':r.df})[v]};
 function results(){const w=S.q.toLowerCase().split(/\s+/).filter(Boolean);
  let out=R.filter(r=>{const txt=[r.title,meta(r),r.ings.join(' '),r.cuisine,r.skill,r.meal,r.family?'family':''].join(' ').toLowerCase();
@@ -204,7 +204,7 @@ function list(){
    <div class="order"><h2 class="h3">Skip the shop?</h2><p class="muted" style="margin:8px 0 16px;color:var(--plum)">Get ${S.list.length>1?`these ${S.list.length} recipes`:'this recipe'} delivered, every ingredient pre-measured, on the day you choose.</p><a class="btn pri" href="checkout.html?from=list">Order these as a box</a></div></aside></div></section>`}
 
 /* ---------- Favourites ---------- */
-const FAVF=[['all','All'],['quick','≤ 20 min'],['family','Family table'],['veg','Vegetarian'],['chef',"Chef's challenge"]];
+const FAVF=[['all','All'],['quick','Under 20 min'],['family','Family table'],['veg','Vegetarian'],['chef',"Chef's challenge"]];
 const favFit={all:()=>1,quick:r=>r.min<=20,family:r=>r.family||r.serves>=4,veg:r=>r.veg,chef:r=>r.skill==="Chef's challenge"};
 const FSORT={recent:'Recently saved',az:'A to Z',quick:'Quickest first'};
 const favGrid=()=>{const order=[...S.saved];let l=R.filter(r=>S.saved.has(r.id)&&favFit[S.fav](r));l=S.favSort==='az'?l.sort((a,b)=>a.title.localeCompare(b.title)):S.favSort==='quick'?l.sort((a,b)=>a.min-b.min):l.sort((a,b)=>order.indexOf(b.id)-order.indexOf(a.id));return l.map(r=>card(r)).join('')||'<p class="muted">None of your favourites match this filter.</p>'};
@@ -361,6 +361,8 @@ function confirmation(){const p=O().placed;
 let ck=location.hash?Math.max(0,(parseInt(location.hash.slice(1))||1)-1):-1,tmr={left:0,total:0,id:null,mins:0,alarm:null};
 const ready=new Set(),cin=new Set();
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+// the recipe's cook tip sits on the step with the longest timer (last step if none)
+const tipStep=F=>{let b=F.steps.length-1,bm=0;F.steps.forEach((s,i)=>{const m=stepMins(s);if(m>bm){bm=m;b=i}});return b};
 const stepMins=s=>+((s[1].match(/(\d+)\s*minutes?/)||[])[1]||0);
 function stopTimer(){clearInterval(tmr.id);tmr.id=null}
 function stopAlarm(){clearInterval(tmr.alarm);tmr.alarm=null}
@@ -408,7 +410,7 @@ function cook(){const r=byId(rid),F=FULL[rid];
  return bar(`Step ${ck+1} of ${n} · use <kbd>${ic('back','i inl')}</kbd><kbd>${ic('back','i inl fwd')}</kbd> keys`)+`<section class="wrap"><div class="calarm" role="alert"${tmr.alarm?'':' hidden'}>${ic('clock')}<span><b>Time’s up:</b> ${esc(s[0])}. Stop the alarm or add a minute</span></div>${pills}</section>
  <section class="wrap cstep"><div class="cphoto"><img src="img/${r.img}.jpg" alt=""></div><div class="cdet"><span class="sticker lime">Step ${ck+1} of ${n}</span><h1 class="h1">${esc(s[0])}</h1><p class="bodyl">${esc(s[1])}</p>
   ${ings.length?`<div><div class="cap muted">For this step · tap when it’s in</div><div class="row" style="gap:12px;margin-top:12px">${ings.map(g=>chip(`${qty(g,sv)} ${g[1]}`,cin.has(g[0]),`data-cin="${g[0]}"`)).join('')}</div></div>`:''}</div></section>
- <section class="wrap crow${m?'':' notimer'}">${timerCard(s)}<div class="cside">${next}<div><button class="btn" data-ck="${ck-1}">${ic('back')}${ck?'Previous step':'Back to overview'}</button></div></div></section>`}
+ <section class="wrap crow${m?'':' notimer'}">${timerCard(s)}<div class="cside">${next}${F.cooktip&&ck===tipStep(F)?`<p class="ctip hand">${esc(F.cooktip)}</p>`:''}<div><button class="btn" data-ck="${ck-1}">${ic('back')}${ck?'Previous step':'Back to overview'}</button></div></div></section>`}
 let wake=null;const keepAwake=()=>navigator.wakeLock?.request('screen').then(w=>wake=w,()=>{});
 
 /* ---------- Shopping list: finish, shop done, share ---------- */
