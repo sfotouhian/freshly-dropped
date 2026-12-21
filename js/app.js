@@ -124,7 +124,7 @@ function recipe(id){const r=byId(id)||R[0],F=FULL[r.id],sv=S.serv[r.id]||4,saved
   <div class="seg" role="group" aria-label="Units">${[['metric','Metric'],['us','US']].map(([k,l])=>`<button data-units="${k}" aria-pressed="${S.units===k}">${l}</button>`).join('')}</div></div>
   <p class="cap muted" data-for="${r.id}">For ${sv} serving${sv>1?'s':''}</p><ul>${F.ing.map(g=>`<li><b data-q="${r.id}:${g[0]}">${qty(g,sv)}</b><span>${g[1]}</span></li>`).join('')}</ul>
   <p class="cap muted" style="margin-top:12px">+ from your pantry: ${F.pantry}</p><p class="cap muted legend" data-legend="${r.id}">${legend(r.id)}</p>${(()=>{const al=allergens(r.id),c=clash(r.id);return al.length?`<p class="cap algline${c.length?' warn':''}">${c.length?ic('x'):''}<span><b>Contains:</b> ${al.join(', ')}${c.length?` · on your allergy list: ${c.join(', ')}`:''}</span></p>`:''})()}</div>
- <div><h2 class="h2">Method</h2><div class="method">${F.steps.map((s,i)=>`<div class="mstep"><span class="n">${i+1}</span><div><div class="h3" style="font-size:24px">${s[0]}</div><p class="muted" style="margin-top:6px">${s[1]}</p></div></div>`).join('')}</div></div></section>
+ <div><h2 class="h2">Method</h2><div class="method">${F.steps.map((s,i)=>`<div class="mstep"><span class="n">${i+1}</span><div><div class="h3" style="font-size:24px">${s[0]}</div><p style="margin-top:6px">${s[1]}</p></div></div>`).join('')}</div></div></section>
  <section class="wrap sec" id="nutrition"><h2 class="h2" style="margin-bottom:24px">Nutrition per serving</h2><div class="nut">${F.nut.map(n=>`<div><b>${n[0]}</b><span class="cap muted">${n[1]}</span></div>`).join('')}</div></section>`+tail}
 
 /* ---------- Add-to-list pop-up ---------- */
@@ -310,7 +310,7 @@ function confirmation(){const p=O().placed;
  <aside class="panel dcard"><h2 class="h3">Delivery</h2><div class="labell">${fmtD(d)} · ${p.slot}</div><p>${esc(`${p.addr.first} ${p.addr.last}`)}<br>${esc(p.addr.street)}, ${esc(p.addr.zip)} ${esc(p.addr.city)}</p><hr><p class="cap muted">Then every ${DAYL[p.day]}. Change, skip or pause in your account until 23:59, three days before each delivery.</p><a class="btn" href="account.html">Manage my box</a></aside></section>
  <section class="wrap sec"><h2 class="h2" style="margin-bottom:24px">What happens next</h2><div class="grid3 nexts">
  ${[['We pack it fresh','Your box is packed the day before and kept chilled','var(--sunny)'],['The driver texts you','On delivery day, with a 1-hour window','var(--pink)'],['Cook with cook mode','Open a recipe and press “Start cook mode” – one step at a time','var(--lilac)']]
-  .map((n,i)=>`<div class="tile" style="background:${n[2]}"><span class="num">${i+1}</span><span class="labell">${n[0]}</span><span>${n[1]}</span></div>`).join('')}</div></section>`}
+  .map((n,i)=>`<div class="tile"><span class="num">${i+1}</span><span class="labell">${n[0]}</span><span>${n[1]}</span></div>`).join('')}</div></section>`}
 
 /* ---------- Cook mode ---------- */
 let ck=Math.max(0,(parseInt(location.hash.slice(1))||1)-1),tmr={left:0,id:null,mins:0};
@@ -539,11 +539,11 @@ const HTOP={all:'All',delivery:'Delivery',box:'Your box',pay:'Payment'};
 let hTopic=HTOP[qs.get('topic')]?qs.get('topic'):'all';
 const qaRow=(f,i)=>`<div class="qa" data-topic="${f[0]}"><button class="q" aria-expanded="false" aria-controls="hq${i}">${f[1]}<span class="pm"><svg class="i" viewBox="0 0 24 24"><path class="v" d="M12 5v14"/><path d="M5 12h14"/></svg></span></button><div class="a" id="hq${i}" role="region"><div><p>${f[2]}</p></div></div></div>`;
 function help(){return `<section class="wrap pagehd"><p class="hand">help is here</p><h1 class="h1">How can we help?</h1><p class="bodyl muted" style="margin-top:8px">Delivery facts, quick answers and a way to reach a real person.</p>
- <div class="grid3 topics" style="margin-top:48px">${[['Delivery','Days, time slots and where we deliver','cal','var(--lime)','delivery'],['Your box & plan','Skip, pause, change recipes or people','bag','var(--sunny)','box'],['Payment','Charges, receipts and promo codes','cart','var(--pink)','pay']]
+ <div class="grid3 topics" style="margin-top:48px">${[['Delivery','Days, time slots and where we deliver','cal','var(--lime)','delivery'],['Your box & plan','Skip, pause, change recipes or people','bag','var(--lime)','box'],['Payment','Charges, receipts and promo codes','cart','var(--lime)','pay']]
   .map(c=>`<a class="panel topic" href="${c[4]==='delivery'?'#delivery':`help.html?topic=${c[4]}#faq`}" data-htopic="${c[4]}"><span class="disc" style="background:${c[3]}">${ic(c[2])}</span><span class="h3">${c[0]}</span><span class="muted">${c[1]}</span><span class="label">See answers →</span></a>`).join('')}</div></section>
  <section class="wrap sec" id="delivery"><h2 class="h2">Delivery</h2><p class="bodyl muted" style="margin:8px 0 24px">Everything about when and how your box arrives</p><div class="grid4">
   ${[['Days','Monday to Saturday','You choose the day at checkout','var(--lime)'],['Time slots','8–12 · 12–17 · 17–21','Pick one, change it any week','var(--sunny)'],['Where','Mainland Germany','We check your postcode first','var(--pink)'],['Packaging','Chilled & recyclable','Wool liner keeps it cold for hours','var(--lilac)']]
-  .map(f=>`<div class="fact" style="background:${f[3]}"><span class="label">${f[0]}</span><span class="h3">${f[1]}</span><span class="cap">${f[2]}</span></div>`).join('')}</div></section>
+  .map(f=>`<div class="fact"><span class="label">${f[0]}</span><span class="h3">${f[1]}</span><span class="cap">${f[2]}</span></div>`).join('')}</div></section>
  <section class="wrap sec" id="faq"><div class="sechd"><h2 class="h2">Common questions</h2><div class="row" style="gap:12px">${Object.entries(HTOP).map(([k,l])=>chip(l,hTopic===k,`data-hfaq="${k}"`)).join('')}</div></div>
   <div class="faq">${HFAQ.map(qaRow).join('')}</div></section>
  <section class="wrap sec"><div class="cta stuck"><div><h2 class="h3">Still stuck?</h2><p class="bodyl" style="margin-top:4px">Send us a message. We reply within 1 working day.</p></div><a class="btn pri" href="contact.html">Contact us</a></div></section>`}

@@ -34,13 +34,13 @@ Everything works in the browser without a server: favourites, shopping list, ord
 
 All values come from the Figma file (pages 07 Style Guide and 10 Component Library).
 
-- **Colours:** plum `#2A1A3A` (text, borders, shadows) · cream `#FFF6E9` (page) · white (surfaces) · lime `#C8F169` (selected/active) · leaf `#17743F` (primary action, hover `#0F5C31`) · sunny `#FFC93C` · pink `#FFB8C8` · tomato `#FF5A3C` (promo, never text) · muted `#5E4C6E` · lilac `#D6CCE0`
-- **Type:** Bricolage Grotesque (Display 72/72, H1 56/60, H2 40/44, H3 28/32, Body L 20/28, Body 16/24, Caption 14/20, Label 600 16/24, Label L 700 20/28, Tag 800 14/20) + Caveat Bold 28/32 for handwritten notes
+- **Colours:** plum `#2A1A3A` (text, borders, shadows) · cream `#FFF6E9` (page) · white (surfaces) · lime `#C8F169` (selected/active, icon discs) · leaf `#17743F` (primary action, hover `#0F5C31`) · sunny `#FFC93C` (attention: stickers, badges, notices, timer) · pink `#FFB8C8` (care: favourites, allergens, help) · lilac `#D6CCE0` (quiet: pause, avatar) · tomato `#FF5A3C` (promo blocks + errors, never text) · muted `#5E4C6E`. Colour rotation only in marketing blocks (Home, About); info and transaction pages use white cards + one accent
+- **Type:** Bricolage Grotesque for the loud parts (Display 72/72, H1 56/60, H2 40/44, H3 28/32, Label L 700 20/28, Button, Tag 800 14/20) · DM Sans for reading (Body L 20/28, Body 16/24, Caption 14/20, Label 600 16/24, Label S 600 14/20) · Caveat Bold 28/32 for one handwritten note per page, never for information
 - **Spacing:** 4 px grid (4, 8, 12, 16, 24, 32, 48, 64, 96) · radius 8 / 16 / 24 / pill
-- **Elevation:** hard plum offset shadows. Rest 4 px → hover lifts to 6 px → pressed sits flat (0). Floating modal 8 px. Toasts are flat.
+- **Elevation:** hard offset shadows in the border colour (plum on light, cream on dark). Rest 4 px → hover lifts to 6 px → pressed sits flat (0). Floating modal 8 px. Toasts are flat.
 - **Motion:** 100 ms ease-out-back for hover/press, 200–300 ms for toggles and sliding pills
 - **Icons:** Iconly-style line icons, 24 px, 2 px stroke – exact paths from the Figma icon sets
-- **Borders:** 2.5 px plum on cards/buttons, 2 px on chips and small controls
+- **Borders:** 3 px on containers (cards, panels, hero, modal, photos) · 2 px on every control (buttons, chips, fields, search, toggles, icon buttons). Icons on a 2 px border are 24 px
 
 ## Structure
 
