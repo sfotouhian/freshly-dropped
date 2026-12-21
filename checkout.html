@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout – Freshly Dropped</title>
+<meta name="description" content="Choose your plan and get your first box.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("fd-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="checkout">
+<header class="chead">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Freshly Dropped home"><img class="lt" src="img/logo.svg" alt="freshly dropped"><img class="dk" src="img/logo-dark.svg" alt="" aria-hidden="true"></a>
+    <nav class="stepind" id="csteps" aria-label="Checkout steps"></nav>
+    <span class="cap muted cbeta">Secure checkout</span>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo"><img src="img/logo-dark.svg" alt="freshly dropped"></div>
+        <p class="cap" style="margin-top:16px">Fresh ingredients + easy recipes,<br>dropped at your door.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="recipes.html">Recipes</a></li><li><a href="index.html#seasonal">Seasonal picks</a></li><li><a href="favourites.html">Favourites</a></li><li><a href="list.html">Shopping list</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="index.html#how">How it works</a></li><li><a href="about.html#careers">Careers</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="help.html">Help centre</a></li><li><a href="help.html#delivery">Delivery</a></li><li><a href="help.html#faq">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="news"><div class="labell" style="font-size:18px">New recipes every Friday</div>
+        <form id="newsform"><input id="newsmail" type="email" placeholder="Your email" aria-label="Your email"><button class="btn lime sm" type="submit">Sign up</button></form></div>
+    </div>
+    <div class="legal"><span>© 2026 Freshly Dropped</span><div class="lright"><div class="tsw" role="group" aria-label="Theme"><span>Theme</span><button class="chip" data-theme-set="light" aria-pressed="false"><svg class="i i-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.52002 12L9.50002 16.98L19.47 7.02002"/></svg><span class="cl" data-t="Light"><span>Light</span></span></button><button class="chip" data-theme-set="dark" aria-pressed="false"><svg class="i i-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.52002 12L9.50002 16.98L19.47 7.02002"/></svg><span class="cl" data-t="Dark"><span>Dark</span></span></button></div><span><a href="legal.html#imprint">Imprint</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#accessibility">Accessibility</a><a href="legal.html#terms">Terms</a></span></div></div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"><span class="st"></span><span id="tmsg"></span><button class="act" id="tact"></button><button class="x" id="tx" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="scrim"></div>
+
+<script src="js/recipes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

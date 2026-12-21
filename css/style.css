@@ -1,0 +1,189 @@
+/* Freshly Dropped – tokens from the Figma design system (page 07 / 10) */
+:root{color-scheme:light;
+  --plum:#2a1a3a;--muted:#5e4c6e;--cream:#fff6e9;--white:#fff;--lime:#c8f169;--leaf:#17743f;--leaf7:#0f5c31;
+  --sunny:#ffc93c;--pink:#ffb8c8;--tomato:#ff5a3c;--lilac:#d6cce0;--grey:#e4dee8;
+  --ease:cubic-bezier(.34,1.56,.64,1);--fast:.1s;--b:2.5px solid var(--line);
+  --s1:4px 4px 0 var(--shade);--s2:6px 6px 0 var(--shade);--s3:8px 8px 0 var(--shade);
+  /* semantic theme tokens = Figma "Freshly Dropped / Theme" collection (Light) */
+  --bg:var(--cream);--surface:var(--white);--ink:var(--plum);--line:var(--plum);--shade:var(--plum);--soft:var(--cream);--rule:var(--grey);
+  --action:var(--leaf);--action-h:var(--leaf7);--on-action:var(--white);--leafink:var(--leaf);--shine:rgba(255,255,255,.7)}
+/* Figma Theme · Dark */
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c1226;--surface:#2a1a3a;--ink:#fff6e9;--line:#fff6e9;--shade:#0e0814;--soft:#3a2850;--rule:#3a2850;
+  --action:#c8f169;--action-h:#d6cce0;--on-action:#1c1226;--leafink:#c8f169;--muted:#d6cce0;--shine:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+/* brand scroll bar: lime thumb with a plum outline on a cream track (Firefox gets the colours only) */
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{background:var(--bg);border-left:2px solid var(--line)}
+::-webkit-scrollbar-thumb{background:var(--lime) padding-box;border:solid transparent;border-width:2px 2px 2px 4px;box-shadow:inset 0 0 0 2px var(--line);border-radius:999px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#b6e24f padding-box}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--line) var(--bg)}}
+body{margin:0;min-width:1100px;background:var(--bg);color:var(--ink);font:400 16px/24px "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1312px;margin:0 auto;padding:0 32px}
+.display{font-weight:800;font-size:72px;line-height:72px;letter-spacing:-.03em}
+.h1{font-weight:800;font-size:56px;line-height:60px;letter-spacing:-.02em}
+.h2{font-weight:800;font-size:40px;line-height:44px;letter-spacing:-.015em}
+.h3{font-weight:700;font-size:28px;line-height:32px;letter-spacing:-.01em}
+.bodyl{font-size:20px;line-height:28px}
+.cap{font-size:14px;line-height:20px}
+.muted{color:var(--muted)}
+.label{font-weight:600}.labell{font-weight:700;font-size:20px;line-height:28px}
+.hand{font:700 28px/32px Caveat,cursive;color:var(--leafink)}
+:focus-visible{outline:3px solid var(--leafink);outline-offset:3px}
+
+/* lift system: rest 4 · hover 6 · pressed flat */
+.btn,.chip,.ibtn,.heart,.tile,.card{transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease),background-color .2s}
+.btn{color:var(--ink);display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 24px;border:var(--b);border-radius:999px;background:var(--surface);font-weight:700;font-size:16px;line-height:16px;cursor:pointer;box-shadow:var(--s1);white-space:nowrap;text-decoration:none}
+.btn:hover,.chip:hover,.ibtn:hover,.heart:hover{transform:translate(-2px,-2px);box-shadow:var(--s2)}
+.btn:active,.chip:active,.ibtn:active,.heart:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--shade)}
+.btn.pri{background:var(--action);color:var(--on-action)}.btn.pri:hover{background:var(--action-h)}
+.btn.lime{background:var(--lime)}
+.btn.ghost{border-color:transparent;box-shadow:none;background:none;padding:0 16px;height:44px}
+.btn.ghost:hover{transform:none;box-shadow:none;background:var(--surface)}
+.btn.ghost:active{transform:none;background:var(--lilac)}
+.btn.sm{height:48px;padding:0 20px;font-size:14px}
+.chip{position:relative;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 26px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;line-height:20px;cursor:pointer;box-shadow:var(--s1);transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease),background-color .2s var(--ease)}
+.chip:hover{background:var(--soft)}
+/* chip width never changes (room for the tick + the bold label is reserved), so rows never re-wrap;
+   the label sits centred and slides 8 px right as the tick pops in */
+.chip svg.i{position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;stroke-width:2.25;opacity:0;transform:scale(.3) rotate(-25deg);transition:opacity .15s,transform .25s var(--ease)}
+.chip .cl{display:inline-grid;justify-items:center;transition:transform .25s var(--ease)}
+.chip .cl>span,.chip .cl::after{grid-area:1/1}
+.chip .cl::after{content:attr(data-t);font-weight:600;visibility:hidden}
+.chip.on,.chip.on:hover{background:var(--lime);font-weight:600}
+.chip.on svg.i{opacity:1;transform:none}.chip.on .cl{transform:translateX(8px)}
+.chip.static{cursor:default;box-shadow:none;padding:0 16px}.chip.static:hover,.chip.static:active{transform:none;box-shadow:none;background:var(--surface)}
+.ibtn{padding:0;position:relative;display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--line);border-radius:50%;background:var(--surface);cursor:pointer;box-shadow:var(--s1);flex:none}
+.ibtn svg{width:24px;height:24px}
+.ibtn.sm{width:40px;height:40px}.ibtn.sm svg{width:20px;height:20px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--sunny);border:2px solid var(--line);font:700 12px/16px "Bricolage Grotesque";display:grid;place-items:center}
+.badge:empty{display:none}
+.sticker{color:var(--plum);display:inline-block;padding:6px 14px;border:2px solid var(--line);border-radius:999px;background:var(--sunny);font-weight:800;font-size:14px;line-height:20px;box-shadow:3px 3px 0 var(--shade);text-transform:uppercase;letter-spacing:.02em}
+.sticker.pink{background:var(--pink)}.sticker.lime{background:var(--lime)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:88px}
+.logo{display:flex;align-items:baseline;font-weight:800;font-size:30px;letter-spacing:-.03em;text-decoration:none;line-height:1}
+.logo img{height:36px;width:auto;object-fit:contain}
+nav.links{position:relative;display:flex;gap:4px;margin:0 auto}
+nav.links a{position:relative;z-index:1;height:44px;padding:0 16px;display:grid;place-items:center;border-radius:999px;font-weight:600;text-decoration:none}
+nav.links a:hover{background:var(--surface)}
+nav.links a[aria-current]:hover{background:none}
+.pill{position:absolute;top:0;height:44px;border:2px solid var(--line);border-radius:999px;background:var(--lime);transition:left .3s var(--ease),width .3s var(--ease)}
+header .acts{display:flex;align-items:center;gap:16px}
+
+/* footer */
+footer{background:var(--plum);color:var(--cream);margin-top:96px;padding:56px 0 32px}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(3,.6fr) 1.3fr;gap:32px}
+footer h4{margin:0 0 12px;color:var(--lime);font-size:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+footer ul a{text-decoration:none;cursor:pointer}footer ul a:hover{text-decoration:underline}
+footer .news form{display:flex;gap:12px;margin-top:16px}
+footer input{flex:1;height:48px;border-radius:999px;border:0;padding:0 20px;background:var(--white);color:#2a1a3a;font-size:16px}
+footer .legal{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--muted);font-size:13px}
+footer .legal a{text-decoration:none}footer .legal a:hover{text-decoration:underline}
+footer .lright{display:flex;align-items:center;gap:32px}
+.tsw{display:flex;align-items:center;gap:8px}.tsw>span{margin-right:4px}.tsw .chip{height:36px}
+footer .legal span{display:flex;gap:24px}
+
+/* recipe card */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{position:relative;background:var(--surface);border:var(--b);border-radius:16px;overflow:hidden;box-shadow:var(--s1);cursor:pointer;text-align:left;padding:0;display:block}
+.card:hover{transform:translate(-2px,-2px);box-shadow:var(--s2)}
+.card:active:not(:has(.heart:active)){transform:translate(4px,4px);box-shadow:0 0 0 var(--shade)}
+.card .ph{aspect-ratio:3/2;border-bottom:var(--b);overflow:hidden}
+.card .bd{padding:16px}
+.card .meta{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--muted);font-size:13px;line-height:20px}
+.card .meta svg{width:16px;height:16px}
+.card .tag{position:absolute;top:14px;left:14px}
+.heart{padding:0;position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;box-shadow:var(--s1)}
+.heart svg{width:22px;height:22px}
+.heart svg{transition:fill .15s,transform .25s var(--ease)}
+.heart.on svg{fill:var(--tomato);transform:scale(1.15)}
+
+.sec{margin-top:96px}
+.sechd{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.panel{background:var(--surface);border:var(--b);border-radius:20px;box-shadow:var(--s1)}
+
+/* toast + modal */
+#toast{position:fixed;left:50%;top:104px;z-index:60;transform:translate(-50%,-140%);opacity:0;transition:transform .3s var(--ease),opacity .2s;display:flex;align-items:center;gap:16px;min-width:420px;padding:12px 16px 12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--plum);color:var(--cream);font-weight:600}
+#toast{visibility:hidden;pointer-events:none;transition:transform .3s var(--ease),opacity .25s,visibility 0s linear .3s}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s var(--ease),opacity .2s,visibility 0s}
+#toast .st{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--plum);flex:none}
+#toast .st svg{width:20px;height:20px}
+#toast button.act{margin-left:auto;background:none;border:0;color:var(--lime);font-weight:700;text-decoration:underline;cursor:pointer;font-size:14px}
+#toast button.x{background:none;border:0;cursor:pointer;color:var(--cream);display:grid}
+#scrim{position:fixed;inset:0;z-index:50;background:rgba(42,26,58,.6);display:none;place-items:center;padding:32px}
+#scrim.show{display:grid;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{width:640px;max-height:calc(100vh - 64px);overflow:auto;background:var(--surface);border:var(--b);border-radius:24px;box-shadow:var(--s3);padding:32px}
+
+/* ---------- Step 2: motion ---------- */
+/* header hides on the way down, back on any scroll up (stays while it has keyboard focus) */
+header{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+header.hide:not(:focus-within){transform:translateY(-100%)}
+/* photos: frame shimmers until the image has loaded, then it fades in */
+:is(.ph,.rphoto,.herophoto,.th,.cphoto,.dph)>img{opacity:0;transition:opacity .4s ease}
+:is(.ph,.rphoto,.herophoto,.th,.cphoto,.dph)>img.ok{opacity:1}
+:is(.ph,.rphoto,.herophoto,.th,.cphoto,.dph):has(>img:not(.ok)){background:var(--soft) linear-gradient(100deg,transparent 30%,var(--shine) 50%,transparent 70%) no-repeat;background-size:250% 100%;animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+/* ticks draw themselves */
+:is(.chip svg.i,.box svg,.popt .rad svg) path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s cubic-bezier(.2,.8,.2,1) .05s}
+:is(.chip.on svg.i,.item.done .box svg,.cbx input:checked+.box svg,.popt.on .rad svg) path{stroke-dashoffset:0}
+/* small icon nudges on hover */
+.btn .i,.ibtn .i{transition:transform .25s var(--ease)}
+.btn:hover .i-back{transform:translateX(-3px)}
+.ibtn:hover .i-search{transform:rotate(-12deg) scale(1.08)}
+.ibtn:hover .i-bag{animation:wiggle .4s ease}
+.ibtn:hover .i-x{transform:rotate(90deg)}
+@keyframes wiggle{30%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+/* list count, heart, servings, timer, toast icon */
+@keyframes bump{40%{transform:scale(1.4)}}
+.badge.bump{animation:bump .4s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1.15)}}
+.heart.pop svg{animation:pop .4s var(--ease)}
+@keyframes rollup{from{transform:translateY(60%);opacity:0}}
+@keyframes rolldown{from{transform:translateY(-60%);opacity:0}}
+.rollup{display:inline-block;animation:rollup .25s cubic-bezier(.2,.8,.2,1)}
+.rolldown{display:inline-block;animation:rolldown .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes ring{15%,45%,75%{transform:rotate(-1.5deg) scale(1.02)}30%,60%,90%{transform:rotate(1.5deg) scale(1.02)}}
+.timer.ring{animation:ring .9s ease 2}
+#toast.show .st{animation:bump .4s var(--ease) .1s both}
+.btn.done{background:var(--lime)}
+
+/* ---------- Step 3: dark mode ---------- */
+/* text on the fixed bright fills (lime, sunny, pink, lilac, tomato) stays plum in both themes, like in Figma */
+[data-theme=dark] :is(.herocard,.nut div:first-child,.plan,.field .err b,.badge,.btn.done,.btn.ghost:active,.chip.on,.btn.lime,.stepper,.mstep .n,.sdot.past,.pager button.on,.popt.on,.timer,.tile,.order,.cta,.promo,.note .tk,.okbadge,.beta,.stepind .done .dot,.faq .qa.open,nav.links a[aria-current],.emptyfav .bub,.tabs button.on){color:var(--plum)}
+[data-theme=dark] :is(.herocard,.plan,.tile,.order,.cta,.promo,.timer,.beta,.faq .qa.open) :is(.muted,.cap,.hand){color:var(--plum)}
+[data-theme=dark] :is(.stepper button,.faq .pm,.popt .rad){color:var(--ink)}
+[data-theme=dark] :is(.herocard,.order,.cta,.plan) .btn.pri{background:var(--plum);color:var(--cream)}
+[data-theme=dark] :is(.ahero,footer){background:#140d1c}
+[data-theme=dark] #toast{border-color:var(--line)}
+/* logo: plum lettering on light, cream lettering on dark */
+.logo .dk{display:none}
+[data-theme=dark] header .logo .lt{display:none}[data-theme=dark] header .logo .dk{display:block}
+/* theme button: moon ↔ sun swap */
+/* switching: the new theme grows as a circle from the button (View Transitions), colour fade where that isn't supported */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.theming *,.theming *::before,.theming *::after{transition:background-color .4s,color .4s,border-color .4s,box-shadow .4s,fill .4s,stroke .4s!important}
+
+/* photo slot: recipe photos not added yet show a calm plate placeholder */
+img.broken{visibility:hidden}
+:is(.ph,.rphoto,.herophoto,.th,.cphoto,.dph,.mrec,.srec,.cc):has(>img.broken){background:var(--soft) url(../img/plate.svg) center/min(30%,72px) no-repeat}
+
+/* photo slot: recipes without a photo yet show a calm plate placeholder */
+img.broken{visibility:hidden}
+:is(.ph,.rphoto,.herophoto,.th,.cphoto,.dph):has(>img.broken){background:var(--soft) url(../img/plate.svg) center/min(34%,72px) no-repeat}
+
+/* header: profile button, CTA hidden once someone has a box */
+#profbtn[aria-current]{background:var(--lime);color:var(--plum)}
+body.subscribed header .acts>.btn.pri{display:none}
+.sticker.tilt{transform:rotate(-3deg)}

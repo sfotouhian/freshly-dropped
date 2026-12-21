@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help – Freshly Dropped</title>
+<meta name="description" content="Delivery facts, answers to common questions and a way to reach us.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("fd-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="help">
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Freshly Dropped home"><img class="lt" src="img/logo.svg" alt="freshly dropped"><img class="dk" src="img/logo-dark.svg" alt="" aria-hidden="true"></a>
+    <nav class="links" aria-label="Main">
+      <span class="pill" id="navpill"></span>
+      <a href="index.html" data-r="home">Home</a>
+      <a href="recipes.html" data-r="recipes">Recipes</a>
+      <a href="favourites.html" data-r="favourites">Favourites</a>
+      <a href="list.html" data-r="list">Shopping list</a>
+      <a href="about.html" data-r="about">About</a>
+    </nav>
+    <div class="acts">
+      <button class="ibtn" data-go="list" aria-label="Shopping list"><svg class="i i-bag" viewBox="0 0 24 24"><path d="M16.5136 21.4998H8.16579C5.09943 21.4998 2.74703 20.3922 3.41522 15.9346L4.19325 9.89339C4.60515 7.66913 6.02392 6.81787 7.26877 6.81787H17.4473C18.7104 6.81787 20.0468 7.73321 20.5228 9.89339L21.3008 15.9346C21.8683 19.8888 19.58 21.4998 16.5136 21.4998Z"/><path d="M16.651 6.59824C16.651 4.21217 14.7167 2.27787 12.3306 2.27787C11.1816 2.273 10.078 2.72603 9.26381 3.53679C8.44963 4.34754 7.99193 5.44923 7.99194 6.59824"/><path d="M15.2962 11.1016H15.2505"/><path d="M9.46569 11.1016H9.41992"/></svg><span class="badge" id="bagcount"></span></button>
+      <a class="ibtn" id="profbtn" href="account.html" aria-label="Your account"><svg class="i i-user" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9847 15.3462C8.11707 15.3462 4.81421 15.931 4.81421 18.2729C4.81421 20.6148 8.09612 21.2205 11.9847 21.2205C15.8523 21.2205 19.1542 20.6348 19.1542 18.2938C19.1542 15.9529 15.8733 15.3462 11.9847 15.3462Z"/><path d="M11.9849 12.0059C14.523 12.0059 16.5801 9.94779 16.5801 7.40969C16.5801 4.8716 14.523 2.81445 11.9849 2.81445C9.44679 2.81445 7.3887 4.8716 7.3887 7.40969C7.38013 9.93922 9.42394 11.9973 11.9525 12.0059H11.9849Z"/></svg></a>
+      <a class="btn pri" href="checkout.html">Get your box</a>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo"><img src="img/logo-dark.svg" alt="freshly dropped"></div>
+        <p class="cap" style="margin-top:16px">Fresh ingredients + easy recipes,<br>dropped at your door.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="recipes.html">Recipes</a></li><li><a href="index.html#seasonal">Seasonal picks</a></li><li><a href="favourites.html">Favourites</a></li><li><a href="list.html">Shopping list</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="index.html#how">How it works</a></li><li><a href="about.html#careers">Careers</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="help.html">Help centre</a></li><li><a href="help.html#delivery">Delivery</a></li><li><a href="help.html#faq">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="news"><div class="labell" style="font-size:18px">New recipes every Friday</div>
+        <form id="newsform"><input id="newsmail" type="email" placeholder="Your email" aria-label="Your email"><button class="btn lime sm" type="submit">Sign up</button></form></div>
+    </div>
+    <div class="legal"><span>© 2026 Freshly Dropped</span><div class="lright"><div class="tsw" role="group" aria-label="Theme"><span>Theme</span><button class="chip" data-theme-set="light" aria-pressed="false"><svg class="i i-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.52002 12L9.50002 16.98L19.47 7.02002"/></svg><span class="cl" data-t="Light"><span>Light</span></span></button><button class="chip" data-theme-set="dark" aria-pressed="false"><svg class="i i-tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.52002 12L9.50002 16.98L19.47 7.02002"/></svg><span class="cl" data-t="Dark"><span>Dark</span></span></button></div><span><a href="legal.html#imprint">Imprint</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#accessibility">Accessibility</a><a href="legal.html#terms">Terms</a></span></div></div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"><span class="st"></span><span id="tmsg"></span><button class="act" id="tact"></button><button class="x" id="tx" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="scrim"></div>
+
+<script src="js/recipes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
