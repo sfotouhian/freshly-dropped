@@ -157,14 +157,14 @@ header.hide:not(:focus-within){transform:translateY(-100%)}
 .rollup{display:inline-block;animation:rollup .25s cubic-bezier(.2,.8,.2,1)}
 .rolldown{display:inline-block;animation:rolldown .25s cubic-bezier(.2,.8,.2,1)}
 @keyframes ring{15%,45%,75%{transform:rotate(-1.5deg) scale(1.02)}30%,60%,90%{transform:rotate(1.5deg) scale(1.02)}}
-.timer.ring{animation:ring .9s ease 2}
+.ctimer.ring{animation:ring .9s ease 2}
 #toast.show .st{animation:bump .4s var(--ease) .1s both}
 .btn.done{background:var(--lime)}
 
 /* ---------- Step 3: dark mode ---------- */
 /* text on the fixed bright fills (lime, sunny, pink, lilac, tomato) stays plum in both themes, like in Figma */
-[data-theme=dark] :is(.herocard,.plan,.field .err b,.badge,.btn.done,.btn.ghost:active,.chip.on,.btn.lime,.stepper,.sdot.past,.pager button.on,.popt.on,.timer,.tile,.order,.cta,.promo,.note .tk,.okbadge,.beta,.stepind .done .dot,.faq .qa.open,nav.links a[aria-current],.emptyfav .bub,.tabs button.on){color:var(--plum)}
-[data-theme=dark] :is(.herocard,.plan,.tile,.order,.cta,.promo,.timer,.beta,.faq .qa.open) :is(.muted,.cap,.hand){color:var(--plum)}
+[data-theme=dark] :is(.herocard,.plan,.field .err b,.badge,.btn.done,.btn.ghost:active,.chip.on,.btn.lime,.stepper,.pager button.on,.popt.on,.tile,.order,.cta,.promo,.note .tk,.okbadge,.beta,.stepind .done .dot,.faq .qa.open,nav.links a[aria-current],.emptyfav .bub,.tabs button.on){color:var(--plum)}
+[data-theme=dark] :is(.herocard,.plan,.tile,.order,.cta,.promo,.beta,.faq .qa.open) :is(.muted,.cap,.hand){color:var(--plum)}
 [data-theme=dark] :is(.stepper button,.faq .pm,.popt .rad){color:var(--ink)}
 [data-theme=dark] .nexts .tile{color:var(--ink)}
 [data-theme=dark] :is(.herocard,.order,.cta,.plan) .btn.pri{background:var(--plum);color:var(--cream)}

@@ -312,33 +312,59 @@ function confirmation(){const p=O().placed;
  ${[['We pack it fresh','Your box is packed the day before and kept chilled','var(--sunny)'],['The driver texts you','On delivery day, with a 1-hour window','var(--pink)'],['Cook with cook mode','Open a recipe and press “Start cook mode” – one step at a time','var(--lilac)']]
   .map((n,i)=>`<div class="tile"><span class="num">${i+1}</span><span class="labell">${n[0]}</span><span>${n[1]}</span></div>`).join('')}</div></section>`}
 
-/* ---------- Cook mode ---------- */
-let ck=Math.max(0,(parseInt(location.hash.slice(1))||1)-1),tmr={left:0,id:null,mins:0};
+/* ---------- Cook mode (v2, Figma Row 4): overview → steps with ring timer → done ---------- */
+// ck = -1 overview, 0…n-1 steps, n = done; no hash opens the overview
+let ck=location.hash?Math.max(0,(parseInt(location.hash.slice(1))||1)-1):-1,tmr={left:0,total:0,id:null,mins:0,alarm:null};
+const ready=new Set(),cin=new Set();
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const stepMins=s=>+((s[1].match(/(\d+)\s*minutes?/)||[])[1]||0);
 function stopTimer(){clearInterval(tmr.id);tmr.id=null}
-function setCk(i){const n=FULL[rid]?.steps.length||0;i=Math.max(0,Math.min(n,i));if(i===ck)return;stopTimer();tmr.left=0;ck=i;history.replaceState(null,'',`cook.html?id=${rid}#${i+1}`);render();scrollTo(0,0)}
-function toggleTimer(mins){const b=document.querySelector('[data-timer]');
- if(tmr.id){stopTimer();b.textContent='Resume';return}
- if(!tmr.left||tmr.mins!==mins){tmr.left=mins*60;tmr.mins=mins}b.textContent='Pause';
- tmr.id=setInterval(()=>{tmr.left--;const e=$('#tleft');if(e)e.textContent=mmss(tmr.left);
-  if(tmr.left<=0){stopTimer();tmr.left=0;const b2=document.querySelector('[data-timer]');if(b2)b2.textContent='Start timer';beep();replay(document.querySelector('.timer'),'ring');toast('Time’s up – check the pan','clock')}},1000)}
+function stopAlarm(){clearInterval(tmr.alarm);tmr.alarm=null}
+function setCk(i){const n=FULL[rid]?.steps.length||0;i=Math.max(-1,Math.min(n,i));if(i===ck)return;stopTimer();stopAlarm();tmr.left=0;tmr.total=0;ck=i;cin.clear();
+ history.replaceState(null,'',`cook.html?id=${rid}`+(i<0?'':`#${i+1}`));render();scrollTo(0,0)}
 function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+// timer: start/pause/resume, ±1 min, reset, stop alarm – redraws only the timer card so hover states survive
+function timerAct(act){const s=FULL[rid].steps[ck],m=stepMins(s);if(!tmr.total){tmr.total=m*60;tmr.left=m*60}
+ if(act==='go'){if(tmr.id)stopTimer();else{tmr.id=setInterval(tick,1000)}}
+ if(act==='plus'){tmr.left+=60;tmr.total=Math.max(tmr.total,tmr.left);if(tmr.alarm){stopAlarm();tmr.id=setInterval(tick,1000)}}
+ if(act==='minus'){tmr.left=Math.max(0,tmr.left-60);if(!tmr.left){stopTimer();return ring()}}
+ if(act==='reset'||act==='restart'){stopTimer();stopAlarm();tmr.left=tmr.total=m*60;if(act==='restart')tmr.id=setInterval(tick,1000)}
+ if(act==='stop'){stopAlarm();tmr.left=tmr.total=m*60}
+ drawTimer()}
+function tick(){tmr.left--;if(tmr.left<=0){tmr.left=0;stopTimer();return ring()}const e=$('#tleft');if(e)e.textContent=mmss(tmr.left);document.querySelectorAll('.ctimer .arc').forEach(x=>x.style.strokeDashoffset=100-100*tmr.left/tmr.total)}
+function ring(){beep();tmr.alarm=setInterval(beep,2000);drawTimer();replay($('.ctimer'),'ring')}
+function timerCard(s){const m=stepMins(s);if(!m)return '';const total=tmr.total||m*60,left=tmr.total?tmr.left:m*60,done=!!tmr.alarm,started=tmr.id||tmr.total&&left!==total,off=100-100*left/total;
+ const arc=done?'':`<circle class="arc ol" cx="116" cy="116" r="102" pathLength="100" style="stroke-dashoffset:${off}"/><circle class="arc bar" cx="116" cy="116" r="102" pathLength="100" style="stroke-dashoffset:${off}"/>`;
+ return `<div class="ctimer${done?' done':''}${tmr.id||done?'':started?' paused':''}"><div class="label row" style="gap:8px">${ic('clock')}Step timer</div>
+  <div class="cring"><svg viewBox="0 0 232 232" aria-hidden="true"><circle class="trk ol" cx="116" cy="116" r="102"/><circle class="trk" cx="116" cy="116" r="102"/>${arc}</svg>
+   <div class="rd"><div class="tleft" id="tleft" role="timer">${mmss(left)}</div><div class="cap">${done?'<b>Time’s up</b>':tmr.id||!started?'of '+mmss(total):'Paused'}</div></div></div>
+  ${done?`<div class="row"><button class="btn pri" data-tact="stop">Stop alarm</button><button class="btn ghost" data-tact="restart">Restart</button></div>`
+  :`<div class="row" style="gap:12px"><button class="btn sm" data-tact="minus" aria-label="1 minute less">−1 min</button><button class="btn pri sm" data-tact="go">${tmr.id?'Pause':started?'Resume':'Start'}</button><button class="btn sm" data-tact="plus" aria-label="1 minute more">+1 min</button></div>${started?'<button class="btn ghost" data-tact="reset">Reset</button>':''}`}</div>`}
+function drawTimer(){const c=$('.ctimer');if(!c)return;const s=FULL[rid].steps[ck];c.outerHTML=timerCard(s);const b=$('.calarm');if(b)b.hidden=!tmr.alarm;snapPx()}
 function cook(){const r=byId(rid),F=FULL[rid];
  if(!F)return `<section class="wrap pagehd"><h1 class="h1">Recipe not found</h1><p class="bodyl muted" style="margin:8px 0 24px">Pick a recipe and start cook mode from its page.</p><a class="btn pri" href="recipe.html?id=${rid}">Back to recipe</a></section>`;
- const n=F.steps.length,sv=S.serv[rid]||4;
- const bar=`<div class="cookbar"><div class="wrap"><a class="exit" href="recipe.html?id=${rid}"><span class="ibtn">${ic('x')}</span><span class="label">Exit cook mode</span></a><div class="labell">${esc(r.title)} · ${sv} servings</div>
-  <div class="row" style="gap:8px" aria-label="Steps">${F.steps.map((s,i)=>`<button class="sdot${i===ck?' on':''}${i<ck?' past':''}" data-ck="${i}" aria-label="Step ${i+1}: ${esc(s[0])}"${i===ck?' aria-current="step"':''}>${i+1}</button>`).join('')}</div></div>
-  <div class="wrap cprog">${F.steps.map((s,i)=>`<span class="${i<=ck?'on':''}"></span>`).join('')}</div></div>`;
- if(ck>=n)return bar+`<section class="wrap cdone"><div class="dph"><img src="img/${r.img}.jpg" alt="${esc(r.title)}"></div><p class="hand">nailed it</p><h1 class="h1">Dinner’s served</h1><p class="bodyl muted">You cooked ${esc(r.title)} for ${sv} – enjoy</p>
+ const n=F.steps.length,sv=S.serv[rid]||4,title=F.title||r.title;
+ const pills=`<div class="cprog" aria-hidden="true"><span style="width:${ck<0?0:ck>=n?100:(ck+.5)/n*100}%"></span></div>
+  <div class="cpills" role="list">${F.steps.map((s,i)=>{const m=stepMins(s),st=ck>=n||i<ck?'done':i===ck?'now':'';return `<button role="listitem" class="cpill ${st}" data-ck="${i}"${i===ck?' aria-current="step"':''}><span class="top"><span class="num">${st==='done'?ic('tick'):i+1}</span><span class="cap row" style="gap:4px">${ic('clock')}${m?m+' min':'No timer'}</span></span><span class="label">${esc(s[0])}</span></button>`}).join('')}</div>`;
+ const bar=right=>`<section class="wrap cbar"><div class="row"><a class="btn sm" href="recipe.html?id=${rid}">Exit cook mode</a><span class="label">${esc(title)} · ${sv} servings</span></div><span class="cap muted">${right}</span></section>`;
+ if(ck<0){const timers=F.steps.reduce((a,s)=>a+stepMins(s),0);
+  return `<section class="wrap" style="margin-top:24px"><a class="btn ghost" href="recipe.html?id=${rid}">${ic('back')}Back to recipe</a>
+  <div class="cstep"><div class="cphoto"><img src="img/${r.img}.jpg" alt="${esc(title)}"></div><div class="cdet"><p class="hand">ready, set, cook</p><h1 class="h1">${esc(title)}</h1><p class="label muted">${r.min} min · ${r.skill} · ${sv} servings · ${n} steps</p>
+   <div class="panel cready"><div class="row" style="justify-content:space-between"><h2 class="h3">Get these ready</h2><span class="cap muted" id="rdycount">${ready.size} of ${F.ing.length} ready</span></div>
+    <div class="rgrid">${F.ing.map(g=>cbx('rdy-'+g[0],`${esc(qty(g,sv))} ${esc(g[1])}`,ready.has(g[0]))).join('')}</div></div>
+   <div class="row"><button class="btn pri" data-ck="0">Start cooking</button><span class="cap muted">Your screen stays on while you cook</span></div></div></div></section>
+  <section class="wrap sec" style="margin-top:64px"><h2 class="h2">The plan</h2><p class="muted" style="margin:8px 0 24px">${n} steps · about ${timers} minutes of timers. Tap a step to jump to it</p>${pills}</section>`}
+ if(ck>=n)return bar(`All ${n} steps done`)+`<section class="wrap">${pills}</section><section class="wrap cdone"><div class="dph"><img src="img/${r.img}.jpg" alt="${esc(title)}"></div><p class="hand">nailed it</p><h1 class="h1">Dinner’s served</h1><p class="bodyl muted">You cooked ${esc(title)} for ${sv}. Enjoy</p>
   <div class="labell">How did it go?</div><div class="row" style="gap:12px;justify-content:center">${['Loved it','It was OK','Not for us'].map(x=>chip(x,S.rated[rid]===x,`data-rate="${x}"`)).join('')}</div>
   <div class="row" style="justify-content:center"><button class="btn" data-save="${rid}">${S.saved.has(rid)?'Saved to favourites':'Save to favourites'}</button><a class="btn pri" href="recipes.html">Cook another recipe</a></div>
   <a class="btn ghost" href="recipe.html?id=${rid}">Back to recipe</a></section>`;
- const s=F.steps[ck],mins=+((s[1].match(/(\d+)\s*minutes?/)||[])[1]||0),ings=(s[2]||[]).map(k=>F.ing.find(g=>g[0]===k)).filter(Boolean);
- const left=tmr.left&&tmr.mins===mins?tmr.left:mins*60;
- return bar+`<section class="wrap cstep"><div class="cphoto"><img src="img/${r.img}.jpg" alt=""></div><div class="cdet"><span class="sticker lime">Step ${ck+1} of ${n}</span><h1 class="h1">${esc(s[0])}</h1><p class="bodyl">${esc(s[1])}</p>
-  ${ings.length?`<div><div class="label">For this step</div><div class="row" style="gap:12px;margin-top:12px">${ings.map(g=>`<span class="chip static">${esc(qty(g,sv))} ${esc(g[1])}</span>`).join('')}</div></div>`:''}
-  ${mins?`<div class="timer"><span class="tic">${ic('clock')}</span><div style="flex:1"><div class="label">Timer</div><div class="tleft" id="tleft" role="timer">${mmss(left)}</div></div><button class="btn pri" data-timer="${mins}">${tmr.id?'Pause':tmr.left?'Resume':'Start timer'}</button></div>`:''}</div></section>
-  <div class="cooknav"><div class="wrap"><button class="btn" data-ck="${ck-1}"${ck?'':' disabled'}>Previous step</button><span class="cap muted">Use ← → on your keyboard</span><button class="btn pri" data-ck="${ck+1}">${ck===n-1?'Finish':'Next step'}</button></div></div>`}
+ const s=F.steps[ck],ings=(s[2]||[]).map(k=>F.ing.find(g=>g[0]===k)).filter(Boolean),m=stepMins(s);
+ const next=ck<n-1?`<button class="cnext" data-ck="${ck+1}"><span><span class="cap">Up next · Step ${ck+2}</span><span class="h3">${esc(F.steps[ck+1][0])}</span></span><span class="go">${ic('back')}</span></button>`
+  :`<button class="cnext" data-ck="${n}"><span><span class="cap">Last step</span><span class="h3">Finish – dinner’s served</span></span><span class="go">${ic('back')}</span></button>`;
+ return bar(`Step ${ck+1} of ${n} · use ← → keys`)+`<section class="wrap"><div class="calarm" role="alert"${tmr.alarm?'':' hidden'}>${ic('clock')}<span><b>Time’s up:</b> ${esc(s[0])}. Stop the alarm or add a minute</span></div>${pills}</section>
+ <section class="wrap cstep"><div class="cphoto"><img src="img/${r.img}.jpg" alt=""></div><div class="cdet"><span class="sticker lime">Step ${ck+1} of ${n}</span><h1 class="h1">${esc(s[0])}</h1><p class="bodyl">${esc(s[1])}</p>
+  ${ings.length?`<div><div class="cap muted">For this step · tap when it’s in</div><div class="row" style="gap:12px;margin-top:12px">${ings.map(g=>chip(`${qty(g,sv)} ${g[1]}`,cin.has(g[0]),`data-cin="${g[0]}"`)).join('')}</div></div>`:''}</div></section>
+ <section class="wrap crow${m?'':' notimer'}">${timerCard(s)}<div class="cside">${next}<div><button class="btn" data-ck="${ck-1}">${ic('back')}${ck?'Previous step':'Back to overview'}</button></div></div></section>`}
 let wake=null;const keepAwake=()=>navigator.wakeLock?.request('screen').then(w=>wake=w,()=>{});
 
 /* ---------- Shopping list: finish, shop done, share ---------- */
@@ -586,7 +612,7 @@ const VIEWS={home,recipes,favourites,list,about,checkout,confirmation,cook,accou
 const PAGES={home:'index.html',recipes:'recipes.html',favourites:'favourites.html',list:'list.html',about:'about.html',account:'account.html',help:'help.html',contact:'contact.html',legal:'legal.html'};
 const pg0=document.body.dataset.page,page=(pg0==='recipe'||VIEWS[pg0])?pg0:'home';
 const rid=byId(new URLSearchParams(location.search).get('id'))?new URLSearchParams(location.search).get('id'):'orzo';
-const navKey=()=>page==='recipe'?'recipes':page;
+const navKey=()=>page==='recipe'||page==='cook'?'recipes':page;
 {let last=scrollY,tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY,h=$('header');
  if(h&&!modalId){if(y>120&&y>last+4)h.classList.add('hide');else if(y<last-4||y<=120)h.classList.remove('hide')}last=y;tick=false})},{passive:true})}
 // photos fade in when loaded; their frame shimmers until then
@@ -703,15 +729,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-o
  if(d.seebox){O().placed.box.forEach(id=>S.saved.add(id));save();return go('favourites')}
  // cook mode
  if(d.ck!==undefined)return setCk(+d.ck);
- if(d.timer)return toggleTimer(+d.timer);
+ if(d.tact)return timerAct(d.tact);
+ if(d.cin){cin.has(d.cin)?cin.delete(d.cin):cin.add(d.cin);return flip(t,cin.has(d.cin))}
  if(d.rate){S.rated[rid]=d.rate;document.querySelectorAll('[data-rate]').forEach(c=>flip(c,c===t));return save()}
 });
 document.addEventListener('click',e=>{const qa=e.target.closest('.qa');if(!qa)return;const open=!qa.classList.contains('open');
  document.querySelectorAll('.qa.open').forEach(x=>{x.classList.remove('open');x.querySelector('.q').setAttribute('aria-expanded',false)});
  if(open){qa.classList.add('open');qa.querySelector('.q').setAttribute('aria-expanded',true)}});
+// cook overview: "Get these ready" ticks (kept in memory only)
+document.addEventListener('change',e=>{const n=e.target.name||'';if(!n.startsWith('rdy-'))return;const k=n.slice(4);e.target.checked?ready.add(k):ready.delete(k);const c=$('#rdycount');if(c)c.textContent=`${ready.size} of ${FULL[rid].ing.length} ready`});
 $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalId)closeModal();
- if(page==='cook'&&!e.target.closest('input')){if(e.key==='ArrowRight')setCk(ck+1);if(e.key==='ArrowLeft'&&ck>0)setCk(ck-1);if(e.key==='Escape'&&!modalId)location.href='recipe.html?id='+rid}
+ if(page==='cook'&&!e.target.closest('input')){if(e.key==='ArrowRight')setCk(ck+1);if(e.key==='ArrowLeft')setCk(ck-1);if(e.key==='Escape'&&!modalId)location.href='recipe.html?id='+rid}
  if(e.key==='Enter'&&e.target.matches('.card[data-open]'))go('recipe-'+e.target.dataset.open)});
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='adetform'||e.target.id==='apayform')return acctSubmit(e.target);
