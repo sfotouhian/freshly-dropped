@@ -31,6 +31,7 @@
 .pager button.on{background:var(--lime);border-color:var(--line);color:var(--plum)}
 .pager button:hover:not(.on){background:var(--surface)}
 .empty{padding:48px;text-align:center}
+main{flex:1}
 
 /* Recipe */
 .rtop{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:24px;align-items:start}
@@ -98,6 +99,21 @@
 .emptyfav{max-width:640px;margin:56px auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
 .emptyfav .bub{width:120px;height:120px;border-radius:50%;background:var(--pink);border:var(--b);display:grid;place-items:center;box-shadow:var(--s1)}
 .emptyfav .bub svg{width:48px;height:48px}
+/* empty shopping list: bag art in brand colours, a pea drops in every few seconds */
+.ebag{width:320px;height:174px;overflow:visible;margin-top:24px}
+.ebag .eb-ol{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ebag .eb-cloud{fill:var(--lime);opacity:.35}.ebag .eb-in{fill:var(--leaf)}
+.ebag .eb-body{fill:var(--surface)}.ebag .eb-shade{fill:var(--pink);opacity:.55}.ebag .eb-hole{fill:var(--sunny)}
+.ebag .eb-dot{fill:var(--leaf);stroke:var(--line);stroke-width:2.5}
+.ebag .eb-pea{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .ebag .eb-pea{animation:ebdrop 3.6s cubic-bezier(.5,0,.9,.5) .6s infinite}
+ .ebag .eb-bag{transform-box:fill-box;transform-origin:50% 100%;animation:ebbag 3.6s ease .6s infinite}
+ .ebag .eb-spark{animation:ebspark 3.6s ease .6s infinite}
+}
+@keyframes ebdrop{0%{transform:translateY(-70px);opacity:0}8%{opacity:1}32%{transform:translateY(46px);opacity:1}33%,100%{transform:translateY(46px);opacity:0}}
+@keyframes ebbag{0%,31%,56%,100%{transform:none}38%{transform:scale(1.04,.94)}46%{transform:translateY(-4px)}}
+@keyframes ebspark{0%,34%{opacity:0;transform:translateY(6px)}44%,62%{opacity:1;transform:none}76%,100%{opacity:0}}
 
 /* About */
 .ahero{background:var(--plum);color:var(--cream);padding:72px 0 80px}
@@ -171,10 +187,10 @@
 .field .input{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px;border:2px solid var(--line);border-radius:16px;background:var(--surface)}
 .field input{flex:1;border:0;outline:0;background:none;font-size:16px;height:100%}
 .field input::placeholder{color:var(--muted)}
-.field .input:focus-within{border-color:var(--leafink);box-shadow:0 0 0 4px var(--lime)}
+.field .input:focus-within{border-color:var(--leafink);box-shadow:0 0 0 4px var(--leafink)}
 .field.bad .input{border-color:var(--tomato)}
-.field .err{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;line-height:20px}
-.field .err b{width:20px;height:20px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-size:12px;flex:none}
+.field .err,.empty0 .err{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;line-height:20px}
+.field .err b,.empty0 .err b{width:20px;height:20px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-size:12px;flex:none}
 .field .show{background:none;border:0;font-weight:600;font-size:14px;cursor:pointer;padding:4px}
 .cbx{display:flex;align-items:center;gap:12px;cursor:pointer}
 .cbx input{position:absolute;opacity:0;width:1px;height:1px}
@@ -317,8 +333,6 @@
 .tgl[aria-checked=true]{background:var(--lime)}.tgl[aria-checked=true] span{transform:translateX(20px);background:var(--plum)}
 .acc0{display:flex;justify-content:center}
 .empty0{width:720px;padding:48px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
-.ph0{position:relative;width:100%;height:280px;border:var(--b);border-radius:16px;overflow:hidden}
-.ph0 .sticker{position:absolute;top:20px;left:20px}
 .modal.small{width:520px}
 /* ---------- Help, contact, legal ---------- */
 .topic{padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-decoration:none;transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
@@ -343,3 +357,25 @@
 .algline.warn{color:var(--ink);font-weight:600}.algline svg{width:20px;height:20px;flex:none;color:var(--tomato)}
 [data-theme=dark] :is(.needhand,.pausebox,.stuck,.quick,.note.sample,.anav button[aria-current],.av,#profbtn[aria-current]) :is(.muted,.cap,.hand){color:var(--plum)}
 [data-theme=dark] :is(.stuck) {color:var(--plum)}
+
+/* account: no box yet + log in */
+.empty0 .ebox{width:360px;height:158px;margin:0}
+.lform{width:100%;display:flex;flex-direction:column;gap:20px;text-align:left}
+@media (prefers-reduced-motion:no-preference){.ebox .eb-pea{animation-name:ebdrop2}}
+@keyframes ebdrop2{0%{transform:translateY(-60px);opacity:0}8%{opacity:1}32%{transform:translateY(56px);opacity:1}33%,100%{transform:translateY(56px);opacity:0}}
+
+.empty0 .emsg{width:340px;height:156px;margin:0}
+.emsg .eb-dot{fill:var(--leaf);stroke:var(--line);stroke-width:2.5}
+@media (prefers-reduced-motion:no-preference){.emsg .eb-dot{animation:typing 1.4s ease-in-out infinite}.emsg .eb-t2{animation-delay:.18s}.emsg .eb-t3{animation-delay:.36s}
+ .emsg .eb-bag{animation:none}}
+@keyframes typing{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+.emsg .eb-dot{transform-box:fill-box;transform-origin:center}
+.lform .fgt{align-self:flex-end;margin-top:-12px;height:40px;padding:0 4px}
+/* 4-digit code */
+.otp{display:flex;gap:16px;justify-content:center}
+.otp input{width:64px;height:72px;border:var(--b2);border-radius:16px;background:var(--surface);color:var(--ink);text-align:center;font:800 32px/1 "Bricolage Grotesque",sans-serif;box-shadow:var(--s1);outline:0;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.otp input:focus{border-color:var(--leafink);box-shadow:0 0 0 4px var(--leafink)}
+.otp input:not(:placeholder-shown),.otp input:valid:not([value=""]){}
+.otp.bad input{border-color:var(--tomato)}
+.otp.shake{animation:shake .4s ease}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}

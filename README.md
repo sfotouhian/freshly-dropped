@@ -75,3 +75,8 @@ Open `index.html` in a browser, or serve the folder (for example with the VS Cod
 ## Deploy
 
 Push to GitHub, import the repo in Vercel and deploy with the default settings (framework preset: Other, no build command, output directory = root).
+
+## Credits
+- Fonts (Bricolage Grotesque, DM Sans, Caveat) are hosted in `fonts/` (no Google Fonts request), SIL Open Font License – see `fonts/OFL-LICENSE.txt`.
+- Accounts are simulated in the browser: log in, log out and the password reset (4-digit code shown on screen) only work on the device where the box was ordered.
+- Empty shopping list illustration: “NoItemsCart”, “EmptyInbox” and “NoMessages” from *12 Empty States Icons* by Boris Kozelev (@visarts), free for commercial use with credit. Recoloured and animated for Freshly Dropped.

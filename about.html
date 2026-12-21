@@ -8,10 +8,9 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("fd-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=block" rel="stylesheet">
+<script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("fd-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
@@ -24,9 +23,9 @@
       <a href="index.html" data-r="home">Home</a>
       <a href="recipes.html" data-r="recipes">Recipes</a>
       <a href="favourites.html" data-r="favourites">Favourites</a>
-      <a href="list.html" data-r="list">Shopping list</a>
       <a href="about.html" data-r="about">About</a>
     </nav>
+<script>(function(){try{var p=document.getElementById("navpill"),n=p.parentNode,g=document.body.dataset.page,k=g==="recipe"||g==="cook"?"recipes":g,f=sessionStorage.getItem("fd-from"),a=n.querySelector('a[data-r="'+f+'"]')||n.querySelector('a[data-r="'+k+'"]');if(a){p.style.transition="none";p.style.left=a.offsetLeft+"px";p.style.width=a.offsetWidth+"px";p.style.opacity=1}}catch(e){}})()</script>
     <div class="acts">
       <button class="ibtn" data-go="list" aria-label="Shopping list"><svg class="i i-bag" viewBox="0 0 24 24"><path d="M16.5136 21.4998H8.16579C5.09943 21.4998 2.74703 20.3922 3.41522 15.9346L4.19325 9.89339C4.60515 7.66913 6.02392 6.81787 7.26877 6.81787H17.4473C18.7104 6.81787 20.0468 7.73321 20.5228 9.89339L21.3008 15.9346C21.8683 19.8888 19.58 21.4998 16.5136 21.4998Z"/><path d="M16.651 6.59824C16.651 4.21217 14.7167 2.27787 12.3306 2.27787C11.1816 2.273 10.078 2.72603 9.26381 3.53679C8.44963 4.34754 7.99193 5.44923 7.99194 6.59824"/><path d="M15.2962 11.1016H15.2505"/><path d="M9.46569 11.1016H9.41992"/></svg><span class="badge" id="bagcount"></span></button>
       <a class="ibtn" id="profbtn" href="account.html" aria-label="Your account"><svg class="i i-user" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9847 15.3462C8.11707 15.3462 4.81421 15.931 4.81421 18.2729C4.81421 20.6148 8.09612 21.2205 11.9847 21.2205C15.8523 21.2205 19.1542 20.6348 19.1542 18.2938C19.1542 15.9529 15.8733 15.3462 11.9847 15.3462Z"/><path d="M11.9849 12.0059C14.523 12.0059 16.5801 9.94779 16.5801 7.40969C16.5801 4.8716 14.523 2.81445 11.9849 2.81445C9.44679 2.81445 7.3887 4.8716 7.3887 7.40969C7.38013 9.93922 9.42394 11.9973 11.9525 12.0059H11.9849Z"/></svg></a>

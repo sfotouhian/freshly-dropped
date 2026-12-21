@@ -1,6 +1,48 @@
 {
 /* ---------- icons (Iconly-style line icons, 2 px) ---------- */
 const P={search:'<path d="M20.7552 11.7664C20.7552 16.7306 16.7309 20.755 11.7666 20.755C6.80239 20.755 2.77808 16.7306 2.77808 11.7664C2.77808 6.80214 6.80239 2.77783 11.7666 2.77783C16.7309 2.77783 20.7552 6.80214 20.7552 11.7664Z"/><path d="M18.0183 18.4849L21.5423 21.9998"/>',sliders:'<path d="M10.3302 16.5928H4.02954"/><path d="M13.1404 6.90039H19.4411"/><path d="M8.72629 6.84625C8.72629 5.5506 7.66813 4.5 6.36314 4.5C5.05816 4.5 4 5.5506 4 6.84625C4 8.14191 5.05816 9.19251 6.36314 9.19251C7.66813 9.19251 8.72629 8.14191 8.72629 6.84625Z"/><path d="M20 16.5538C20 15.2581 18.9426 14.2075 17.6376 14.2075C16.3318 14.2075 15.2737 15.2581 15.2737 16.5538C15.2737 17.8494 16.3318 18.9 17.6376 18.9C18.9426 18.9 20 17.8494 20 16.5538Z"/>',grid:'<path d="M3 6.5C3 3.87479 3.02811 3 6.5 3C9.97189 3 10 3.87479 10 6.5C10 9.12521 10.0111 10 6.5 10C2.98893 10 3 9.12521 3 6.5Z"/><path d="M14 6.5C14 3.87479 14.0281 3 17.5 3C20.9719 3 21 3.87479 21 6.5C21 9.12521 21.0111 10 17.5 10C13.9889 10 14 9.12521 14 6.5Z"/><path d="M3 17.5C3 14.8748 3.02811 14 6.5 14C9.97189 14 10 14.8748 10 17.5C10 20.1252 10.0111 21 6.5 21C2.98893 21 3 20.1252 3 17.5Z"/><path d="M14 17.5C14 14.8748 14.0281 14 17.5 14C20.9719 14 21 14.8748 21 17.5C21 20.1252 21.0111 21 17.5 21C13.9889 21 14 20.1252 14 17.5Z"/>',heart:'<path d="M2.87187 11.5983C1.79887 8.24832 3.05287 4.41932 6.56987 3.28632C8.41987 2.68932 10.4619 3.04132 11.9999 4.19832C13.4549 3.07332 15.5719 2.69332 17.4199 3.28632C20.9369 4.41932 22.1989 8.24832 21.1269 11.5983C19.4569 16.9083 11.9999 20.9983 11.9999 20.9983C11.9999 20.9983 4.59787 16.9703 2.87187 11.5983Z"/><path class="hl" d="M16 6.7002C17.07 7.0462 17.826 8.0012 17.917 9.1222"/>',bag:'<path d="M16.5136 21.4998H8.16579C5.09943 21.4998 2.74703 20.3922 3.41522 15.9346L4.19325 9.89339C4.60515 7.66913 6.02392 6.81787 7.26877 6.81787H17.4473C18.7104 6.81787 20.0468 7.73321 20.5228 9.89339L21.3008 15.9346C21.8683 19.8888 19.58 21.4998 16.5136 21.4998Z"/><path d="M16.651 6.59824C16.651 4.21217 14.7167 2.27787 12.3306 2.27787C11.1816 2.273 10.078 2.72603 9.26381 3.53679C8.44963 4.34754 7.99193 5.44923 7.99194 6.59824"/><path d="M15.2962 11.1016H15.2505"/><path d="M9.46569 11.1016H9.41992"/>',clock:'<path d="M21.2498 12.0005C21.2498 17.1095 17.1088 21.2505 11.9998 21.2505C6.89076 21.2505 2.74976 17.1095 2.74976 12.0005C2.74976 6.89149 6.89076 2.75049 11.9998 2.75049C17.1088 2.75049 21.2498 6.89149 21.2498 12.0005Z"/><path d="M15.4314 14.9427L11.6614 12.6937V7.84668"/>',user:'<path d="M11.9847 15.3462C8.11707 15.3462 4.81421 15.931 4.81421 18.2729C4.81421 20.6148 8.09612 21.2205 11.9847 21.2205C15.8523 21.2205 19.1542 20.6348 19.1542 18.2938C19.1542 15.9529 15.8733 15.3462 11.9847 15.3462Z"/><path d="M11.9849 12.0059C14.523 12.0059 16.5801 9.94779 16.5801 7.40969C16.5801 4.8716 14.523 2.81445 11.9849 2.81445C9.44679 2.81445 7.3887 4.8716 7.3887 7.40969C7.38013 9.93922 9.42394 11.9973 11.9525 12.0059H11.9849Z"/>',closebox:'<path d="M14.3955 9.59473L9.60352 14.3867"/><path d="M14.3969 14.3898L9.60083 9.59277"/><path d="M16.3345 2.75H7.66549C4.64449 2.75 2.75049 4.889 2.75049 7.916V16.084C2.75049 19.111 4.63549 21.25 7.66549 21.25H16.3335C19.3645 21.25 21.2505 19.111 21.2505 16.084V7.916C21.2505 4.889 19.3645 2.75 16.3345 2.75Z"/>',plusbox:'<path d="M12 8.32715V15.6535"/><path d="M15.6666 11.9907H8.33325"/><path d="M16.6857 2H7.31429C4.04762 2 2 4.31208 2 7.58516V16.4148C2 19.6879 4.0381 22 7.31429 22H16.6857C19.9619 22 22 19.6879 22 16.4148V7.58516C22 4.31208 19.9619 2 16.6857 2Z"/>',minusbox:'<path d="M15.6666 11.9907H8.33325"/><path d="M16.6857 2H7.31429C4.04762 2 2 4.31208 2 7.58516V16.4148C2 19.6879 4.0381 22 7.31429 22H16.6857C19.9619 22 22 19.6879 22 16.4148V7.58516C22 4.31208 19.9619 2 16.6857 2Z"/>',back:'<path d="M4.25 12.2744H19.25"/><path d="M10.2998 18.2985L4.24976 12.2745L10.2998 6.24951"/>',star:'<path d="M13.1043 4.17701L14.9317 7.82776C15.1108 8.18616 15.4565 8.43467 15.8573 8.49218L19.9453 9.08062C20.9554 9.22644 21.3573 10.4505 20.6263 11.1519L17.6702 13.9924C17.3797 14.2718 17.2474 14.6733 17.3162 15.0676L18.0138 19.0778C18.1856 20.0698 17.1298 20.8267 16.227 20.3574L12.5732 18.4627C12.215 18.2768 11.786 18.2768 11.4268 18.4627L7.773 20.3574C6.87023 20.8267 5.81439 20.0698 5.98724 19.0778L6.68385 15.0676C6.75257 14.6733 6.62033 14.2718 6.32982 13.9924L3.37368 11.1519C2.64272 10.4505 3.04464 9.22644 4.05466 9.08062L8.14265 8.49218C8.54354 8.43467 8.89028 8.18616 9.06937 7.82776L10.8957 4.17701C11.3477 3.27433 12.6523 3.27433 13.1043 4.17701Z"/>',tick:'<path pathLength="1" d="M4.52002 12L9.50002 16.98L19.47 7.02002"/>',plus:'<path d="M12 4.66992V19.3299"/><path d="M19.33 12H4.67004"/>',minus:'<path d="M19.33 12H4.67004"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>',cart:'<path d="M2.8 3.5h2.3l2.1 11h10.6l2.2-7.6H6.4"/><path d="M9 20.2h.01M17.4 20.2h.01"/>',doc:'<path d="M7.2 3h6.9l4.9 4.9v11.5c0 .9-.7 1.6-1.6 1.6H7.2c-.9 0-1.7-.7-1.7-1.6V4.6C5.5 3.7 6.3 3 7.2 3Z"/><path d="M14 3v5h5M9 13h6M9 16.8h4"/>',x:'<path d="M7.19995 7.2002L16.8 16.8002"/><path d="M16.8 7.2002L7.19995 16.8002"/>'};
+// empty-list art: "NoItemsCart" from 12 Empty States Icons by Boris Kozelev (@visarts), recoloured to brand tokens; a pea drops into the bag (logo idea)
+const EMPTYBAG=`<svg class="ebag" viewBox="0 24 250 136" aria-hidden="true">
+ <path class="eb-cloud" fill-rule="evenodd" d="M63 134H154C154.515 134 155.017 133.944 155.5 133.839C155.983 133.944 156.485 134 157 134H209C212.866 134 216 130.866 216 127C216 123.134 212.866 120 209 120H203C199.134 120 196 116.866 196 113C196 109.134 199.134 106 203 106H222C225.866 106 229 102.866 229 99C229 95.134 225.866 92 222 92H200C203.866 92 207 88.866 207 85C207 81.134 203.866 78 200 78H136C139.866 78 143 74.866 143 71C143 67.134 139.866 64 136 64H79C75.134 64 72 67.134 72 71C72 74.866 75.134 78 79 78H39C35.134 78 32 81.134 32 85C32 88.866 35.134 92 39 92H64C67.866 92 71 95.134 71 99C71 102.866 67.866 106 64 106H24C20.134 106 17 109.134 17 113C17 116.866 20.134 120 24 120H63C59.134 120 56 123.134 56 127C56 130.866 59.134 134 63 134ZM226 134C229.866 134 233 130.866 233 127C233 123.134 229.866 120 226 120C222.134 120 219 123.134 219 127C219 130.866 222.134 134 226 134Z"/>
+ <path class="eb-ol" d="M167 148H189.428M64 148H85.4541M51.1279 148H58M194.128 148H197"/>
+ <g class="eb-pea"><path class="eb-ol" d="M120 30v-12M128 30v-12"/><circle class="eb-dot" cx="124" cy="44" r="8"/></g>
+ <g class="eb-bag">
+  <path class="eb-in" d="M92.7976 71H155.404L149.798 79.4098L157.273 85.0164H90.9287L99.3385 79.4098L92.7976 71Z"/>
+  <rect class="eb-body" x="89" y="83" width="71" height="75" rx="2"/>
+  <path class="eb-shade" d="M93.5852 124.006V89.6453C93.5852 88.2297 94.7454 87.082 96.1767 87.082L157.153 151.164C157.153 153.052 155.642 154.582 153.778 154.582H96.9601C95.0962 154.582 93.5852 153.052 93.5852 151.164V124.006Z"/>
+  <path class="eb-ol" d="M90 124.463V86.8853C90 85.3371 91.2705 84.082 92.8377 84.082H157.761C158.782 84.082 159.609 84.9187 159.609 85.9509V154.164C159.609 156.228 157.954 157.902 155.913 157.902H93.6956C91.6546 157.902 90 156.228 90 154.164V140.199V136.41M90 132.576V128.368"/>
+  <path class="eb-ol" d="M91.8631 84.0819V72.8688C91.8631 71.8367 92.614 70.9999 93.5403 70.9999H155.596C156.522 70.9999 157.273 71.8367 157.273 72.8688V84.0819"/>
+  <circle class="eb-ol eb-hole" cx="109.15" cy="100.434" r="3.27"/><circle class="eb-ol eb-hole" cx="139.986" cy="100.434" r="3.27"/>
+  <path class="eb-ol" d="M139.519 103.705C139.519 111.962 132.825 118.656 124.568 118.656C116.311 118.656 109.617 111.962 109.617 103.705"/>
+  <path class="eb-ol" d="M92.8545 71.9315L99.4329 78.4252C99.8259 78.8132 99.8301 79.4463 99.4421 79.8394C99.3749 79.9074 99.2984 79.9654 99.2148 80.0117L91.863 84.082"/>
+  <path class="eb-ol" d="M156.44 71.9993L150.145 78.4197C149.758 78.8141 149.765 79.4472 150.159 79.8339C150.225 79.8984 150.299 79.9535 150.38 79.9977L157.867 84.082"/>
+ </g>
+ <path class="eb-ol eb-spark" d="M98 43.3027L109.1 55.7559M150.1 43.3027L139 55.7559M124 39V55.7559"/>
+</svg>`;
+// "no box yet" art: "EmptyInbox" from 12 Empty States Icons by Boris Kozelev (@visarts), recoloured; a pea drops into the box
+const EMPTYBOX=`<svg class="ebag ebox" viewBox="0 40 250 110" aria-hidden="true">
+ <path class="eb-cloud" fill-rule="evenodd" d="M63 134H154C154.515 134 155.017 133.944 155.5 133.839C155.983 133.944 156.485 134 157 134H209C212.866 134 216 130.866 216 127C216 123.134 212.866 120 209 120H203C199.134 120 196 116.866 196 113C196 109.134 199.134 106 203 106H222C225.866 106 229 102.866 229 99C229 95.134 225.866 92 222 92H200C203.866 92 207 88.866 207 85C207 81.134 203.866 78 200 78H136C139.866 78 143 74.866 143 71C143 67.134 139.866 64 136 64H79C75.134 64 72 67.134 72 71C72 74.866 75.134 78 79 78H39C35.134 78 32 81.134 32 85C32 88.866 35.134 92 39 92H64C67.866 92 71 95.134 71 99C71 102.866 67.866 106 64 106H24C20.134 106 17 109.134 17 113C17 116.866 20.134 120 24 120H63C59.134 120 56 123.134 56 127C56 130.866 59.134 134 63 134ZM226 134C229.866 134 233 130.866 233 127C233 123.134 229.866 120 226 120C222.134 120 219 123.134 219 127C219 130.866 222.134 134 226 134Z"/>
+ <g class="eb-bag">
+  <path class="eb-body" fill-rule="evenodd" d="M138 112C138 119.18 132.18 125 125 125C117.82 125 112 119.18 112 112C112 111.767 112.006 111.536 112.018 111.307H84L93.5604 83.0389C93.9726 81.8202 95.1159 81 96.4023 81H153.598C154.884 81 156.027 81.8202 156.44 83.0389L166 111.307H137.982C137.994 111.536 138 111.767 138 112Z"/>
+  <path class="eb-shade" fill-rule="evenodd" d="M136.098 112.955C136.098 118.502 131.129 124 125 124C118.871 124 113.902 118.502 113.902 112.955C113.902 112.775 113.908 111.596 113.918 111.419H93L101.161 91.5755C101.513 90.6338 102.489 90 103.587 90H146.413C147.511 90 148.487 90.6338 148.839 91.5755L157 111.419H136.082C136.092 111.596 136.098 112.775 136.098 112.955Z"/>
+  <g class="eb-pea"><path class="eb-ol" d="M121 52v-10M129 52v-10"/><circle class="eb-dot" cx="125" cy="66" r="8"/></g>
+  <path class="eb-body" fill-rule="evenodd" d="M113.119 112.307C113.04 112.86 113 113.425 113 114C113 120.627 118.373 126 125 126C131.627 126 137 120.627 137 114C137 113.425 136.96 112.86 136.881 112.307H166V139C166 140.657 164.657 142 163 142H87C85.3431 142 84 140.657 84 139V112.307H113.119Z"/>
+  <path class="eb-ol" d="M85.25 111.512V138C85.25 138.966 86.0335 139.75 87 139.75H163C163.966 139.75 164.75 138.966 164.75 138V111.512L155.255 83.4393C155.015 82.7285 154.348 82.25 153.598 82.25H96.4023C95.6519 82.25 94.985 82.7285 94.7446 83.4393L85.25 111.512Z"/>
+  <path class="eb-ol" d="M98 111H110.745C112.621 111 112.621 112.319 112.621 113C112.621 119.627 118.117 125 124.897 125C131.677 125 137.173 119.627 137.173 113C137.173 112.319 137.173 111 139.05 111H164M90.5737 111H93"/>
+ </g>
+ <path class="eb-ol eb-spark" d="M150.1 58.3027L139 70.7559M124.1 54V70.7559M98 58.3027L109.1 70.7559"/>
+</svg>`;
+// log-in art: "NoMessages" from 12 Empty States Icons by Boris Kozelev (@visarts), recoloured; the dots type
+const EMPTYMSG=`<svg class="ebag emsg" viewBox="0 40 250 115" aria-hidden="true">
+ <path class="eb-cloud" fill-rule="evenodd" d="M63 134H154C154.515 134 155.017 133.944 155.5 133.839C155.983 133.944 156.485 134 157 134H209C212.866 134 216 130.866 216 127C216 123.134 212.866 120 209 120H203C199.134 120 196 116.866 196 113C196 109.134 199.134 106 203 106H222C225.866 106 229 102.866 229 99C229 95.134 225.866 92 222 92H200C203.866 92 207 88.866 207 85C207 81.134 203.866 78 200 78H136C139.866 78 143 74.866 143 71C143 67.134 139.866 64 136 64H79C75.134 64 72 67.134 72 71C72 74.866 75.134 78 79 78H39C35.134 78 32 81.134 32 85C32 88.866 35.134 92 39 92H64C67.866 92 71 95.134 71 99C71 102.866 67.866 106 64 106H24C20.134 106 17 109.134 17 113C17 116.866 20.134 120 24 120H63C59.134 120 56 123.134 56 127C56 130.866 59.134 134 63 134ZM226 134C229.866 134 233 130.866 233 127C233 123.134 229.866 120 226 120C222.134 120 219 123.134 219 127C219 130.866 222.134 134 226 134Z"/>
+ <g class="eb-bag">
+  <path class="eb-body" d="M168.577 126.075C166 128 163.488 129.81 160.644 131.374L160.809 145.457C160.822 146.562 159.937 147.467 158.832 147.48C158.383 147.486 157.945 147.339 157.589 147.066L144.926 137.323C140.18 138.416 135.173 139 130 139C99.6243 139 75 118.853 75 94C75 69.1472 99.6243 49 130 49C160.376 49 185 69.1472 185 94C185 100.879 183.114 107.397 179.741 113.227C179.119 114.303 178.446 115.355 177.726 116.381C177.726 116.381 176.317 118.5 173.5 121.5C170.683 124.5 168.577 126.075 168.577 126.075Z"/>
+  <path class="eb-shade" d="M162.853 81.5895C168.157 81.5895 173.266 80.957 178.051 79.7868C179.961 84.1364 181 88.8232 181 93.7074C181 100.043 179.251 106.047 176.123 111.417C175.547 112.408 174.923 113.376 174.255 114.322C173.2 115.815 172.448 116.869 171.785 117.714C170.219 119.713 169.155 120.544 165.771 123.25C163.515 125.055 161.052 126.691 158.415 128.131L158.568 141.103C158.58 142.12 158.889 143.988 157.865 144C157.449 144.005 155.913 142.837 155.583 142.584L145.373 133.467C140.972 134.473 134.797 135.156 130 135.156C101.833 135.156 79 116.599 79 93.7074C79 74.961 94.3133 59.1215 115.328 54C120.832 69.8745 140.023 81.5895 162.853 81.5895Z"/>
+  <path class="eb-ol" d="M168.577 126.075C166 128 163.488 129.81 160.644 131.374L160.809 145.457C160.822 146.562 159.937 147.467 158.832 147.48C158.383 147.486 157.945 147.339 157.589 147.066L144.926 137.323C140.18 138.416 135.173 139 130 139C99.6243 139 75 118.853 75 94C75 69.1472 99.6243 49 130 49C160.376 49 185 69.1472 185 94C185 100.879 183.114 107.397 179.741 113.227C179.119 114.303 178.446 115.355 177.726 116.381C177.726 116.381 176.317 118.5 173.5 121.5C170.683 124.5 168.577 126.075 168.577 126.075Z"/>
+  <circle class="eb-dot eb-t1" cx="110" cy="94" r="6"/><circle class="eb-dot eb-t2" cx="129" cy="94" r="6"/><circle class="eb-dot eb-t3" cx="148" cy="94" r="6"/>
+  <path class="eb-ol" d="M89.6621 79.3112C88.7541 80.8431 87.9672 82.4329 87.3118 84.0722M108.022 63.0732C101.469 66.2006 95.937 70.6244 91.9392 75.9203"/>
+ </g>
+</svg>`;
 const ic=(n,c='i')=>`<svg class="${c} i-${n}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -30,7 +72,7 @@ try{localStorage.removeItem('fd-state')}catch(e){}
 const KEY='fd-state-v2',toArr=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,[...v]]));
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d){for(const k of ['saved','done','basket'])S[k]=new Set(d[k]);
  for(const k in d.have)S.have[k]=new Set(d.have[k]);for(const k in d.f)S.f[k]=new Set(d.f[k]);Object.assign(S.serv,d.serv);S.list=d.list;
- for(const k of ['basketOpen','listBy','q','page','sort','fav','lastShop','rated','favSort','news','units'])if(k in d)S[k]=d[k];if(d.order)Object.assign(S.order,d.order);if(d.acct){Object.assign(S.acct,d.acct);S.acct.prefs={...{diet:[],allergy:[],useFilters:true},...d.acct.prefs}}}}catch(e){}
+ for(const k of ['basketOpen','listBy','q','page','sort','fav','lastShop','rated','favSort','news','units','lastAcct'])if(k in d)S[k]=d[k];if(d.order)Object.assign(S.order,d.order);if(d.acct){Object.assign(S.acct,d.acct);S.acct.prefs={...{diet:[],allergy:[],useFilters:true},...d.acct.prefs}}}}catch(e){}
 for(const id in FULL){S.serv[id]=S.serv[id]||4;S.have[id]=S.have[id]||new Set()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,saved:[...S.saved],done:[...S.done],basket:[...S.basket],have:toArr(S.have),f:toArr(S.f)}))}catch(e){}}
 
@@ -61,7 +103,7 @@ function home(){return `
   <p class="bodyl">Fresh ingredients and easy recipes, dropped at your door every week.</p>
   <div class="row"><a class="btn pri" href="checkout.html">Get your first box</a><button class="btn" data-go="recipes" data-reset="1">Browse recipes</button></div>
   <form class="search" id="homesearch" role="search">${ic('search')}<input id="homeq" placeholder="Search recipes, ingredients…" aria-label="Search recipes"><button type="submit" aria-label="Search">${ic('sliders')}</button></form>
-  <p class="hand">psst – no sign-up needed to browse ↓</p></div>
+  <p class="hand">psst – no sign-up needed to browse ${ic('back','i inl down')}</p></div>
  <div class="herophoto"><img src="img/veg-box.jpg" alt="A green box overflowing with fresh vegetables"></div></div></section>
 <section class="wrap sec"><h2 class="h2" style="margin-bottom:24px">Quick picks</h2>
  <div class="tiles">${PICKS.map((p,i)=>`<button class="tile" style="background:${p[3]}" data-pick="${i}">${ic(p[2])}<span class="h3">${p[0]}</span><span class="cap">${p[1]}</span></button>`).join('')}</div></section>
@@ -144,7 +186,9 @@ function listItems(){const out=[],skip=[];for(const rid of S.list){const F=FULL[
   out.push({key:rid+':'+g[0],rid,rt:r.title,name:g[2],q:qty(g,S.serv[rid]),aisle:g[5]})}}return {items:out,skip}}
 function list(){
  if(!S.list.length&&S.lastShop)return shopDone();
- if(!S.list.length)return `<section class="wrap pagehd"><h1 class="h1">Shopping list</h1><div class="panel empty" style="margin-top:32px"><div class="h3">Your list is empty</div><p class="muted" style="margin:8px 0 20px">Open a recipe and tap “Add ingredients to list”. We merge everything and sort it by aisle.</p><button class="btn lime" data-go="recipes">Browse recipes</button></div></section>`;
+ if(!S.list.length)return `<section class="wrap pagehd"><h1 class="h1">Shopping list</h1><p class="bodyl muted" style="margin-top:8px">0 recipes · nothing to buy yet</p>
+  <div class="emptyfav">${EMPTYBAG}<h2 class="h2">Nothing in the bag yet</h2><p class="bodyl muted">Open a recipe and tap “Add ingredients to list”. We merge everything and sort it by aisle, so you shop in one round.</p>
+  <div class="row" style="justify-content:center"><button class="btn pri" data-go="recipes">Browse recipes</button><button class="btn" data-go="home" data-anchor="week">See this week's drop</button></div></div></section>`;
  const {items,skip}=listItems(),act=items.filter(i=>!S.basket.has(i.key)),inB=items.filter(i=>S.basket.has(i.key)),toBuy=act.filter(i=>!S.done.has(i.key)).length,nd=act.filter(i=>S.done.has(i.key)).length;
  const row=i=>{const d=S.done.has(i.key)||S.basket.has(i.key);return `<button class="item${d?' done':''}" data-tick="${i.key}" aria-pressed="${d}"><span class="box">${ic('tick')}</span><span class="t"><span class="label nm">${esc(i.name)}</span><br><span class="cap muted">for: ${esc(i.rt)}</span></span><span class="q" data-q="${i.key}">${esc(i.q)}</span></button>`};
  const groups=S.listBy==='aisle'?AISLES.map(a=>[a,act.filter(i=>i.aisle===a)]):S.list.map(rid=>[byId(rid).title,act.filter(i=>i.rid===rid)]);
@@ -361,7 +405,7 @@ function cook(){const r=byId(rid),F=FULL[rid];
  const s=F.steps[ck],ings=(s[2]||[]).map(k=>F.ing.find(g=>g[0]===k)).filter(Boolean),m=stepMins(s);
  const next=ck<n-1?`<button class="cnext" data-ck="${ck+1}"><span><span class="cap">Up next · Step ${ck+2}</span><span class="h3">${esc(F.steps[ck+1][0])}</span></span><span class="go">${ic('back')}</span></button>`
   :`<button class="cnext" data-ck="${n}"><span><span class="cap">Last step</span><span class="h3">Finish – dinner’s served</span></span><span class="go">${ic('back')}</span></button>`;
- return bar(`Step ${ck+1} of ${n} · use ← → keys`)+`<section class="wrap"><div class="calarm" role="alert"${tmr.alarm?'':' hidden'}>${ic('clock')}<span><b>Time’s up:</b> ${esc(s[0])}. Stop the alarm or add a minute</span></div>${pills}</section>
+ return bar(`Step ${ck+1} of ${n} · use <kbd>${ic('back','i inl')}</kbd><kbd>${ic('back','i inl fwd')}</kbd> keys`)+`<section class="wrap"><div class="calarm" role="alert"${tmr.alarm?'':' hidden'}>${ic('clock')}<span><b>Time’s up:</b> ${esc(s[0])}. Stop the alarm or add a minute</span></div>${pills}</section>
  <section class="wrap cstep"><div class="cphoto"><img src="img/${r.img}.jpg" alt=""></div><div class="cdet"><span class="sticker lime">Step ${ck+1} of ${n}</span><h1 class="h1">${esc(s[0])}</h1><p class="bodyl">${esc(s[1])}</p>
   ${ings.length?`<div><div class="cap muted">For this step · tap when it’s in</div><div class="row" style="gap:12px;margin-top:12px">${ings.map(g=>chip(`${qty(g,sv)} ${g[1]}`,cin.has(g[0]),`data-cin="${g[0]}"`)).join('')}</div></div>`:''}</div></section>
  <section class="wrap crow${m?'':' notimer'}">${timerCard(s)}<div class="cside">${next}<div><button class="btn" data-ck="${ck-1}">${ic('back')}${ck?'Previous step':'Back to overview'}</button></div></div></section>`}
@@ -398,6 +442,49 @@ function initPage(){
 function addrErrors(a){const e={};for(const [k,m] of [['first','Enter your first name'],['last','Enter your last name'],['street','Enter your street and house number'],['city','Enter your city']])if(!a[k])e[k]=m;
  if(!/^\d{5}$/.test(a.zip||''))e.zip='Enter a 5-digit postcode';if((a.phone||'').replace(/\D/g,'').length<7)e.phone='Enter a number the driver can call';return e}
 /* ---------- Account (no real accounts: everything lives in this browser) ---------- */
+// log in + password reset. Accounts are simulated in the browser: logging out keeps the box here (never the password),
+// logging in with the same email brings it back. The reset code is shown on screen because no email is sent.
+const EMAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const known=m=>{const k=S.lastAcct;return k&&k.email&&k.email.toLowerCase()===m.toLowerCase()};
+function setAuth(v){auth=v;errs={};if(v!=='code'){clearInterval(otpT);otpT=null}if(v==='code'&&!otp)newCode();render();scrollTo({top:0});
+ ({login:'#f-lmail',forgot:'#f-lmail',code:'.otp input',newpw:'#f-npw'})[v]&&$(({login:'#f-lmail',forgot:'#f-lmail',code:'.otp input',newpw:'#f-npw'})[v])?.focus()}
+function newCode(){otp=String(Math.floor(1000+Math.random()*9000));otpLeft=30;clearInterval(otpT);
+ otpT=setInterval(()=>{otpLeft--;const e=$('#otpres');if(e)e.outerHTML=resendBtn();if(otpLeft<=0){clearInterval(otpT);otpT=null}},1000);toast(`Code sent to ${lMail}`,'tick')}
+const resendBtn=()=>otpLeft>0?`<span class="cap muted" id="otpres">Resend code in 0:${String(otpLeft).padStart(2,'0')}</span>`:`<button type="button" class="btn ghost" id="otpres" data-resend="1">Resend code</button>`;
+function authView(){const wrap=(h,body)=>`<section class="wrap pagehd acc0"><form class="panel empty0" id="authform" data-auth-step="${auth}" novalidate>${EMPTYMSG}${h}${body}<p class="cap muted">Accounts are simulated in the browser.</p></form></section>`;
+ const pwf=(id,label,auto,hint)=>field(id,label,'',{type:'password',auto,hint,right:'<button type="button" class="show" data-showpw="'+id+'">Show</button>'});
+ if(auth==='forgot')return wrap(`<h1 class="h1">Forgot your password?</h1><p class="bodyl muted">Enter the email from your order. We’ll send you a 4-digit code to reset it.</p>`,
+  `<div class="lform">${field('lmail','Email',lMail,{type:'email',auto:'email'})}</div><div class="row" style="justify-content:center"><button class="btn pri" type="submit">Send code</button><button type="button" class="btn ghost" data-auth="login">Back to log in</button></div>`);
+ if(auth==='code')return wrap(`<h1 class="h1">Check your inbox</h1><p class="bodyl muted">Enter the 4-digit code we sent to <b>${esc(lMail)}</b></p>`,
+  `<div class="otp${errs.otp?' bad':''}" role="group" aria-label="4-digit code">${[0,1,2,3].map(i=>`<input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit ${i+1}"${i?'':' autocomplete="one-time-code"'}>`).join('')}</div>
+  ${errs.otp?`<span class="err" role="alert"><b aria-hidden="true">!</b>${esc(errs.otp)}</span>`:''}<span class="cap muted">Case study: no email is sent. Your code is <b>${otp}</b></span>
+  <div class="row" style="justify-content:center"><button class="btn pri" type="submit">Verify</button><button type="button" class="btn ghost" data-auth="forgot">Change email</button></div>
+  <p class="row muted" style="gap:4px;justify-content:center">Nothing in your inbox?${resendBtn()}</p>`);
+ if(auth==='newpw')return wrap(`<h1 class="h1">Set a new password</h1><p class="bodyl muted">For ${esc(lMail)}</p>`,
+  `<div class="lform">${pwf('npw','New password','new-password','At least 8 characters')}</div><div class="row" style="justify-content:center"><button class="btn pri" type="submit">Save password</button><button type="button" class="btn ghost" data-auth="login">Cancel</button></div>`);
+ return wrap(`<h1 class="h1">Log in</h1><p class="bodyl muted">Welcome back. Use the email from your order to manage your box.</p>`,
+  `<div class="lform">${field('lmail','Email',lMail,{type:'email',auto:'email'})}${pwf('pw','Password','current-password')}<button type="button" class="btn ghost fgt" data-auth="forgot">Forgot password?</button></div>
+  <div class="row" style="justify-content:center"><button class="btn pri" type="submit">Log in</button><button type="button" class="btn ghost" data-auth="">Back</button></div>`)}
+function authSubmit(f){const st=f.dataset.authStep;errs={};
+ if(st==='login'||st==='forgot'){lMail=f.lmail.value.trim();if(!EMAILRE.test(lMail))errs.lmail='Enter the email from your order'}
+ if(st==='login'&&!f.pw.value)errs.pw='Enter your password';
+ if((st==='login'||st==='forgot')&&!errs.lmail&&!errs.pw&&!known(lMail))errs.lmail='We can’t find a box for this email on this device';
+ if(st==='code'){const v=[...f.querySelectorAll('.otp input')].map(i=>i.value).join('');if(v.length<4)errs.otp='Enter all 4 digits';else if(v!==otp)errs.otp='That code doesn’t match. Check it and try again'}
+ if(st==='newpw'&&f.npw.value.length<8)errs.npw='Use at least 8 characters';
+ if(Object.keys(errs).length){render();if(errs.otp){const o=$('.otp');replay(o,'shake');o.querySelector('input').focus()}else $('[aria-invalid="true"]')?.focus();return}
+ if(st==='forgot')return setAuth('code');
+ if(st==='code'){otp='';return setAuth('newpw')}
+ if(st==='newpw'){setAuth('login');return toast('Password changed. Log in with your new password','tick')}
+ const k=S.lastAcct;O().placed=k.placed;O().email=k.email;Object.assign(A,k.acct);S.lastAcct=null;auth='';lMail='';render();scrollTo({top:0});toast('Welcome back','tick')}
+// 4-digit code boxes: type to move on, Backspace walks back, paste fills all, full code verifies
+document.addEventListener('input',e=>{const i=e.target;if(!i.closest||!i.closest('.otp'))return;const all=[...i.parentNode.children];
+ const d=i.value.replace(/\D/g,'');if(d.length>1){d.slice(0,4).split('').forEach((c,k)=>{if(all[k])all[k].value=c});all[Math.min(d.length,4)-1].focus()}else{i.value=d;if(d)all[all.indexOf(i)+1]?.focus()}
+ if(all.every(x=>x.value))i.form.requestSubmit()});
+document.addEventListener('keydown',e=>{const i=e.target;if(!i.closest||!i.closest('.otp'))return;const all=[...i.parentNode.children],k=all.indexOf(i);
+ if(e.key==='Backspace'&&!i.value&&k>0){all[k-1].value='';all[k-1].focus();e.preventDefault()}
+ if(e.key==='ArrowLeft'&&k>0)all[k-1].focus();if(e.key==='ArrowRight'&&k<3)all[k+1].focus()});
+document.addEventListener('paste',e=>{const i=e.target;if(!i.closest||!i.closest('.otp'))return;e.preventDefault();const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);const all=[...i.parentNode.children];
+ d.split('').forEach((c,k)=>all[k].value=c);(all[d.length]||all[3]).focus();if(d.length===4)i.form.requestSubmit()});
 const A=S.acct,DAYMS=864e5,SLOTS=['8–12','12–17','17–21'];
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const longD=d=>`${DAYL[DAYS[d.getDay()]]} ${d.getDate()} ${MON[d.getMonth()]}`;
@@ -422,13 +509,15 @@ function allergens(id){if(algCache[id])return algCache[id];const r=byId(id),f=FU
  return algCache[id]=Object.keys(ALG).filter(k=>ALG[k].test(txt)&&!(k==='Gluten'&&r.gf)&&!(k==='Milk'&&r.df))}
 const clash=id=>allergens(id).filter(a=>A.prefs.allergy.includes(a));
 
+let auth='',lMail='',otp='',otpLeft=0,otpT=null;
 let aTab=['deliveries','plan','details','prefs'].includes(qs.get('tab'))?qs.get('tab'):'deliveries',aEdit=null,aEditWk=null,planDraft=null,prefDraft=null,aSaved=false,payEdit=false,openRcpt=false,pauseN=2;
 let aDraftDay=null,aDraftSlot=null,aBackup=null;
 const ATABS=[['deliveries','My deliveries','cal'],['plan','Plan & payment','cart'],['details','Details & address','user'],['prefs','Preferences','sliders']];
 function account(){const p=PLACED();
- if(!p)return `<section class="wrap pagehd acc0"><div class="panel empty0"><div class="ph0"><img src="img/veg-box.jpg" alt="A box of fresh vegetables"><span class="sticker tilt">Your first box</span></div>
+ if(!p)return auth?authView():`<section class="wrap pagehd acc0"><div class="panel empty0">${EMPTYBOX}
   <h1 class="h1">No box yet</h1><p class="bodyl muted">Your account starts with your first box. Until then, your favourites and shopping list are saved on this device.</p>
-  <div class="row" style="justify-content:center"><a class="btn pri" href="checkout.html">Get your box</a><a class="btn ghost" href="help.html">Visit Help</a></div></div></section>`;
+  <div class="row" style="justify-content:center"><a class="btn pri" href="checkout.html">Get your box</a><a class="btn ghost" href="help.html">Visit Help</a></div>
+  <p class="row muted" style="gap:4px;justify-content:center">Already have a box?<button class="btn ghost" data-auth="login">Log in</button></p></div></section>`;
  const a=p.addr||{},nm=`${a.first||''} ${a.last||''}`.trim()||'there',ini=((a.first||'?')[0]+((a.last||'')[0]||'')).toUpperCase(),nx=weeks().find(d=>wState(d)==='on');
  return `<section class="wrap pagehd"><div class="acchd"><div><p class="hand">hi ${esc(a.first||'there')}</p><h1 class="h1">Your account</h1>
   <p class="bodyl muted">${p.cancelled?'Your subscription is cancelled':nx?`Next box ${fmtD(nx)} · ${p.n} recipes for ${p.people} people`:'Deliveries are paused'}</p></div>
@@ -507,6 +596,8 @@ function confirmBox(title,body,yes,no,fn){modalId='confirm';$('#scrim').innerHTM
 function remapWeeks(before){const after=weeks(),sk=[],bx={};
  before.forEach((d,i)=>{const k=isoD(d),n=after[i]&&isoD(after[i]);if(!n)return;if(A.skip.includes(k))sk.push(n);if(A.boxes[k])bx[n]=A.boxes[k]});A.skip=sk;A.boxes=bx}
 function acctClick(t,d){const p=PLACED();
+ if(d.auth!==undefined){setAuth(d.auth);return true}
+ if(d.resend){newCode();render();$('.otp input')?.focus();return true}
  if(d.atab){aTab=d.atab;aEdit=aEditWk=null;planDraft=prefDraft=null;aSaved=payEdit=false;errs={};history.replaceState(null,'','account.html?tab='+aTab);render(true);scrollTo({top:0});return true}
  if(d.aedit){aEdit=d.aedit;aEditWk=d.wk||null;aDraftDay=aDraftSlot=null;if(d.aedit==='recipes'&&d.wk){aBackup=A.boxes[d.wk]&&[...A.boxes[d.wk]];A.boxes[d.wk]=picksFor(new Date(d.wk+'T12:00'))}rerender();return true}
  if(d.aswap){const ids=A.boxes[aEditWk],i=+d.aswap,pool=R.filter(r=>!clash(r.id).length),j=pool.findIndex(r=>r.id===ids[i]);
@@ -530,8 +621,8 @@ function acctClick(t,d){const p=PLACED();
  if(d.arcpt){openRcpt=!openRcpt;rerender();return true}
  if(d.acancel){confirmBox('Cancel your subscription?','No more boxes after today. Your favourites and shopping list stay on this device.','Cancel subscription','Keep my box',()=>{p.cancelled=true;aTab='deliveries';history.replaceState(null,'','account.html');rerender();scrollTo({top:0});toast('Subscription cancelled','tick','Undo',()=>{p.cancelled=false;rerender()})});return true}
  if(d.arestart){p.cancelled=false;A.skip=[];A.pause=null;p.date=firstDrop(p.day).toISOString();rerender();toast('Welcome back. Deliveries are on again');return true}
- if(d.alogout){confirmBox('Log out on this device?','Your box details are removed from this browser. Favourites and your shopping list stay.','Log out','Stay logged in',()=>{const keep={placed:p,email:O().email,acct:JSON.parse(JSON.stringify(A))};O().placed=null;O().email='';rerender();scrollTo({top:0});
-   toast('Logged out','tick','Undo',()=>{O().placed=keep.placed;O().email=keep.email;Object.assign(A,keep.acct);rerender()})});return true}
+ if(d.alogout){confirmBox('Log out on this device?','You’ll need to log in again to manage your box. Favourites and your shopping list stay.','Log out','Stay logged in',()=>{const keep={placed:p,email:O().email,acct:JSON.parse(JSON.stringify(A))};S.lastAcct=keep;O().placed=null;O().email='';rerender();scrollTo({top:0});
+   toast('Logged out','tick','Undo',()=>{S.lastAcct=null;O().placed=keep.placed;O().email=keep.email;Object.assign(A,keep.acct);rerender()})});return true}
  if(d.pdiet||d.pall){const arr=d.pdiet?prefDraft.diet:prefDraft.allergy,v=d.pdiet||d.pall,i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);flip(t,i<0);return true}
  if(d.ptog){prefDraft.useFilters=!prefDraft.useFilters;t.setAttribute('aria-checked',prefDraft.useFilters);return true}
  if(d.punit){prefDraft.units=d.punit;document.querySelectorAll('[data-punit]').forEach(c=>flip(c,c===t));return true}
@@ -566,7 +657,7 @@ let hTopic=HTOP[qs.get('topic')]?qs.get('topic'):'all';
 const qaRow=(f,i)=>`<div class="qa" data-topic="${f[0]}"><button class="q" aria-expanded="false" aria-controls="hq${i}">${f[1]}<span class="pm"><svg class="i" viewBox="0 0 24 24"><path class="v" d="M12 5v14"/><path d="M5 12h14"/></svg></span></button><div class="a" id="hq${i}" role="region"><div><p>${f[2]}</p></div></div></div>`;
 function help(){return `<section class="wrap pagehd"><p class="hand">help is here</p><h1 class="h1">How can we help?</h1><p class="bodyl muted" style="margin-top:8px">Delivery facts, quick answers and a way to reach a real person.</p>
  <div class="grid3 topics" style="margin-top:48px">${[['Delivery','Days, time slots and where we deliver','cal','var(--lime)','delivery'],['Your box & plan','Skip, pause, change recipes or people','bag','var(--lime)','box'],['Payment','Charges, receipts and promo codes','cart','var(--lime)','pay']]
-  .map(c=>`<a class="panel topic" href="${c[4]==='delivery'?'#delivery':`help.html?topic=${c[4]}#faq`}" data-htopic="${c[4]}"><span class="disc" style="background:${c[3]}">${ic(c[2])}</span><span class="h3">${c[0]}</span><span class="muted">${c[1]}</span><span class="label">See answers →</span></a>`).join('')}</div></section>
+  .map(c=>`<a class="panel topic" href="${c[4]==='delivery'?'#delivery':`help.html?topic=${c[4]}#faq`}" data-htopic="${c[4]}"><span class="disc" style="background:${c[3]}">${ic(c[2])}</span><span class="h3">${c[0]}</span><span class="muted">${c[1]}</span><span class="label row" style="gap:4px">See answers ${ic('back','i inl fwd')}</span></a>`).join('')}</div></section>
  <section class="wrap sec" id="delivery"><h2 class="h2">Delivery</h2><p class="bodyl muted" style="margin:8px 0 24px">Everything about when and how your box arrives</p><div class="grid4">
   ${[['Days','Monday to Saturday','You choose the day at checkout','var(--lime)'],['Time slots','8–12 · 12–17 · 17–21','Pick one, change it any week','var(--sunny)'],['Where','Mainland Germany','We check your postcode first','var(--pink)'],['Packaging','Chilled & recyclable','Wool liner keeps it cold for hours','var(--lilac)']]
   .map(f=>`<div class="fact"><span class="label">${f[0]}</span><span class="h3">${f[1]}</span><span class="cap">${f[2]}</span></div>`).join('')}</div></section>
@@ -588,7 +679,7 @@ function contact(){if(sent)return `<section class="wrap chero"><span class="okba
   <label class="field${errs.msg?' bad':''}"><span class="label">Message</span><span class="input area"><textarea id="f-msg" name="msg" rows="5" aria-invalid="${!!errs.msg}"${errs.msg?' aria-describedby="h-msg"':''} placeholder="Tell us what happened">${esc(dr.msg||'')}</textarea></span>${errs.msg?`<span class="err" id="h-msg"><b aria-hidden="true">!</b>${esc(errs.msg)}</span>`:''}</label>
   <div><button class="btn pri" type="submit">Send message</button></div></form>
  <aside class="col24"><div class="panel apad"><span class="disc" style="background:var(--lime)">${ic('clock')}</span><h2 class="h3">Opening hours</h2><p class="bodyl">Monday to Friday, 9:00–18:00</p><p class="cap muted">Messages sent at the weekend are answered on Monday.</p></div>
-  <div class="panel apad quick"><h2 class="h3">Quick answers</h2>${[['box','Change or skip a box'],['delivery','Delivery days and slots'],['pay','Use a promo code']].map(q=>`<a class="label" href="help.html?topic=${q[0]}#faq">${q[1]} →</a>`).join('')}</div></aside></section>`}
+  <div class="panel apad quick"><h2 class="h3">Quick answers</h2>${[['box','Change or skip a box'],['delivery','Delivery days and slots'],['pay','Use a promo code']].map(q=>`<a class="label" href="help.html?topic=${q[0]}#faq">${q[1]} ${ic('back','i inl fwd')}</a>`).join('')}</div></aside></section>`}
 function contactSubmit(f){const v=n=>(f.elements[n]?.value||'').trim();errs={};contactDraft={name:v('name'),email:v('email'),order:v('order'),msg:v('msg')};
  if(!v('name'))errs.name='Enter your name';if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))errs.email='This email is missing its ending, like name@example.com';
  if(v('order')&&!/^FD-?\d{6}$/i.test(v('order')))errs.order='Order numbers look like FD-104823';if(v('msg').length<10)errs.msg='Tell us a little more, at least a sentence';
@@ -597,7 +688,7 @@ function contactSubmit(f){const v=n=>(f.elements[n]?.value||'').trim();errs={};c
 
 /* ---------- Legal (case-study sample pages) ---------- */
 const LEGAL=[['imprint','Imprint','user',[['Who runs this site','Freshly Dropped is a fictional meal-kit brand, designed as a UX/UI case study at Code Labs Academy. There is no company behind it and nothing is sold.'],['Contact','For questions about this case study, use the contact form. On a real site, the company address, register entry and VAT ID would sit here.'],['Responsible for content','The case-study author. On a real site, the name and address of the person responsible for content would sit here.']]],
- ['privacy','Privacy','doc',[['What we store','Your favourites, shopping list, filters, preferences and demo orders are saved in your own browser (local storage). Nothing is sent to us, because there is no server.'],['Card details','Card numbers are checked in the page and then thrown away. Only the last 4 digits are kept, in your browser, to show which card you used.'],['Fonts','Fonts load from Google Fonts, so your browser contacts Google when a page opens.'],['Delete your data','Clear this site’s data in your browser settings and everything is gone.']]],
+ ['privacy','Privacy','doc',[['What we store','Your favourites, shopping list, filters, preferences and demo orders are saved in your own browser (local storage). Nothing is sent to us, because there is no server.'],['Card details','Card numbers are checked in the page and then thrown away. Only the last 4 digits are kept, in your browser, to show which card you used.'],['Accounts','Accounts are simulated in the browser. Log in, log out and password reset only work on the device where the box was ordered.'],['Fonts','Fonts are stored on this website, so no request goes to Google or any other server when a page opens.'],['Delete your data','Clear this site’s data in your browser settings and everything is gone.']]],
  ['cookies','Cookies','grid',[['No cookies','This site sets no cookies and uses no tracking or analytics.'],['Local storage','We use your browser’s local storage only for the things you see on screen: favourites, list, preferences, theme and demo orders.']]],
  ['accessibility','Accessibility','search',[['Our aim','We design to WCAG 2.1 AA: text contrast of at least 4.5:1, visible focus, full keyboard use and labels on every form field.'],['Motion','If your device asks for reduced motion, all animations are switched off.'],['Known gaps','The site is built for desktop screens first. A mobile layout is planned.']]],
  ['terms','Terms','star',[['A design project','No real orders, deliveries or payments happen on this site. Checkout and your account are demos that only run in your browser.'],['Recipes','Recipe texts were written for this case study. Nutrition values are rough estimates, not advice.']]]];
@@ -641,14 +732,14 @@ function render(keep){const y=scrollY;
  if(page==='cook')document.title='Cook mode: '+byId(rid).title+' – Freshly Dropped';
  if(page==='checkout')drawSteps();
  if(page==='help')filterFaq();
- const pl=O().placed;document.body.classList.toggle('subscribed',!!(pl&&!pl.cancelled));$('#profbtn')?.toggleAttribute('aria-current',page==='account');syncThemeBtn();
+ const pl=O().placed;document.body.classList.toggle('subscribed',!!(pl&&!pl.cancelled));$('#profbtn')?.toggleAttribute('aria-current',page==='account');$('header [data-go=list]')?.toggleAttribute('aria-current',page==='list');syncThemeBtn();
  setBadge();markLoaded();snapPx();save();
  if(keep)scrollTo(0,y)}
 function placePill(r,from){const a=document.querySelector(`nav.links a[data-r="${r}"]`),p=$('#navpill'),f=from&&document.querySelector(`nav.links a[data-r="${from}"]`);
  if(!p)return;if(!a){p.style.opacity=0;return}
  document.querySelectorAll('nav.links a').forEach(x=>x.toggleAttribute('aria-current',x===a));
  const set=el=>{p.style.left=el.offsetLeft+'px';p.style.width=el.offsetWidth+'px'};
- p.style.transition='none';set(f||a);p.offsetWidth;p.style.transition='';if(f&&f!==a)requestAnimationFrame(()=>set(a))}
+ p.style.transition='none';set(f||a);p.style.opacity=1;p.offsetWidth;p.style.transition='';if(f&&f!==a)requestAnimationFrame(()=>requestAnimationFrame(()=>set(a)))}
 // leaving a page: remember where the nav pill was, so it slides on the next page
 function go(h,anchor){save();try{sessionStorage.setItem('fd-from',navKey())}catch(e){}
  location.href=(h.startsWith('recipe-')?'recipe.html?id='+h.slice(7):PAGES[h])+(anchor?'#'+anchor:'')}
@@ -720,7 +811,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,[data-o
  if(d.swap){swapRecipe(+d.swap);return rerender()}
  if(d.cnext)return go2(O().email?'delivery':'account');
  if(d.login){keepDraft();loginMode=!loginMode;errs={};return rerender()}
- if(d.showpw){const i=$('#f-pw');i.type=i.type==='password'?'text':'password';t.textContent=i.type==='password'?'Show':'Hide';return}
+ if(d.showpw){const i=$('#f-'+(d.showpw==='1'?'pw':d.showpw));i.type=i.type==='password'?'text':'password';t.textContent=i.type==='password'?'Show':'Hide';return}
  if(d.signout){O().email='';O().deliveryOk=false;return rerender()}
  if(d.day||d.slot){keepDraft();d.day?O().day=d.day:O().slot=d.slot;rerender();return relight(t,d.day?'day':'slot')}
  if(d.pay){keepDraft();O().pay=d.pay;errs={};rerender();return relight(t,'pay')}
@@ -745,6 +836,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalId)closeModal(
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='adetform'||e.target.id==='apayform')return acctSubmit(e.target);
  if(e.target.id==='contactform')return contactSubmit(e.target);
+ if(e.target.id==='authform')return authSubmit(e.target);
  if(e.target.id==='cform')return submitStep(e.target.dataset.step,e.target);
  if(e.target.id==='homesearch'){resetFilters();S.q=$('#homeq').value.trim();go('recipes')}
  else if(e.target.id==='newsform'){const m=$('#newsmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return toast('Enter a valid email to sign up','clock');const was=S.news===m;S.news=m;save();$('#newsmail').value='';toast(was?'You’re already on the list':'You’re in – new recipes land every Friday','tick')}
@@ -757,10 +849,9 @@ addEventListener('resize',()=>placePill(navKey()));
 // nav links: remember the pill position before the browser leaves the page
 document.querySelectorAll('header a[href]').forEach(a=>a.addEventListener('click',()=>{save();try{sessionStorage.setItem('fd-from',navKey())}catch(e){}}));
 let from=null;try{from=sessionStorage.getItem('fd-from');sessionStorage.removeItem('fd-from')}catch(e){}
-render();
-placePill(navKey(),from);
-// fonts not cached yet: re-measure once they arrive (no slide, just the right size)
-if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{placePill(navKey());snapPx()});
+render();document.body.classList.add('ready');
+// nav pill waits for the fonts (text is invisible until then anyway), so it measures once and slides from the previous page's link
+if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{placePill(navKey(),from);snapPx()});else placePill(navKey(),from);
 try{const tm=sessionStorage.getItem('fd-toast');if(tm){sessionStorage.removeItem('fd-toast');setTimeout(()=>toast(tm),250)}}catch(e){}
 if(page==='recipes'&&location.hash==='#q')$('#q')?.focus();
 else if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
