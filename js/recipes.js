@@ -1,22 +1,22 @@
 /* Freshly Dropped recipe data. All recipes are original writing for this project; nutrition is a rough per-serving estimate. See README "Recipe sources". */
 const mk=(id,title,img,min,serves,diet,skill,meal,cuisine,ings,x={})=>({id,title,img,min,serves,diet,skill,meal,cuisine,ings,...x});
 const R=[
- mk('orzo','Creamy lemon orzo','orzo',20,2,'Vegetarian','Beginner','Dinner','Italian',['lemon','peas','spinach'],{veg:1,isNew:1,week:1}),
- mk('tacos','Crispy fish tacos','tacos',20,4,'Fish','Confident','Dinner','Mexican',['lime'],{df:1,week:1,family:1}),
- mk('bowl','Herby green grain bowl','grain-bowl',15,2,'Vegan','Beginner','Lunch','Middle Eastern',['chickpeas','lemon'],{veg:1,vegan:1,df:1,week:1}),
- mk('traybake','Market veg traybake','traybake',35,4,'Vegetarian','Beginner','Dinner','',['feta'],{veg:1,gf:1,week:1}),
- mk('chilli','Veggie chilli','chilli',40,4,'Vegan','Confident','Dinner','Mexican',[],{veg:1,vegan:1,gf:1,df:1,season:1}),
- mk('pie','Winter pie, no fuss','pie',45,4,'Vegetarian',"Chef's challenge",'Dinner','',[],{veg:1,season:1,family:1}),
- mk('miso','Miso noodle soup','miso',20,2,'Vegetarian','Beginner','Lunch','Asian',['spinach'],{veg:1,df:1,season:1}),
- mk('orzobake','One-pan orzo bake','orzo',30,4,'Vegetarian','Beginner','Dinner','Italian',['spinach','feta'],{veg:1,season:1}),
- mk('risotto','Lemon & pea risotto','risotto',20,2,'Vegetarian','Confident','Dinner','Italian',['lemon','peas'],{veg:1,gf:1}),
- mk('couscous','Herby lemon couscous','couscous',12,2,'Vegetarian','Beginner','Lunch','Middle Eastern',['lemon','chickpeas','feta'],{veg:1}),
- mk('flatbreads','Lemon feta flatbreads','flatbreads',15,2,'Vegetarian','Beginner','Lunch','Middle Eastern',['lemon','feta'],{veg:1}),
- mk('lemtacos','Charred lemon tacos','tacos',18,4,'Vegetarian','Beginner','Dinner','Mexican',['lemon'],{veg:1,df:1}),
- mk('lembowl','Lemon herb grain bowl','grain-bowl',15,2,'Vegetarian','Beginner','Lunch','Middle Eastern',['lemon','chickpeas'],{veg:1}),
- mk('lemtray','Lemony veg traybake','traybake',20,4,'Vegetarian','Beginner','Dinner','',['lemon','feta'],{veg:1,gf:1}),
- mk('greens','Spring greens & lemon','veg-box',16,2,'Vegan','Beginner','Lunch','',['lemon','spinach','peas'],{veg:1,vegan:1,gf:1,df:1}),
- mk('soup','Lemon orzo soup','orzo',20,4,'Vegetarian','Beginner','Dinner','Italian',['lemon','spinach'],{veg:1}),
+ mk('orzo','Creamy lemon orzo','recipes/orzo',20,2,'Vegetarian','Beginner','Dinner','Italian',['lemon','peas','spinach'],{veg:1,isNew:1,week:1}),
+ mk('tacos','Crispy fish tacos','recipes/tacos',20,4,'Fish','Confident','Dinner','Mexican',['lime'],{df:1,week:1,family:1}),
+ mk('bowl','Herby green grain bowl','recipes/bowl',15,2,'Vegan','Beginner','Lunch','Middle Eastern',['chickpeas','lemon'],{veg:1,vegan:1,df:1,week:1}),
+ mk('traybake','Market veg traybake','recipes/traybake',35,4,'Vegetarian','Beginner','Dinner','',['feta'],{veg:1,gf:1,week:1}),
+ mk('chilli','Veggie chilli','recipes/chilli',40,4,'Vegan','Confident','Dinner','Mexican',[],{veg:1,vegan:1,gf:1,df:1,season:1}),
+ mk('pie','Winter pie, no fuss','recipes/pie',45,4,'Vegetarian',"Chef's challenge",'Dinner','',[],{veg:1,season:1,family:1}),
+ mk('miso','Miso noodle soup','recipes/miso',20,2,'Vegetarian','Beginner','Lunch','Asian',['spinach'],{veg:1,df:1,season:1}),
+ mk('orzobake','One-pan orzo bake','recipes/orzobake',30,4,'Vegetarian','Beginner','Dinner','Italian',['spinach','feta'],{veg:1,season:1}),
+ mk('risotto','Lemon & pea risotto','recipes/risotto',20,2,'Vegetarian','Confident','Dinner','Italian',['lemon','peas'],{veg:1,gf:1}),
+ mk('couscous','Herby lemon couscous','recipes/couscous',12,2,'Vegetarian','Beginner','Lunch','Middle Eastern',['lemon','chickpeas','feta'],{veg:1}),
+ mk('flatbreads','Lemon feta flatbreads','recipes/flatbreads',15,2,'Vegetarian','Beginner','Lunch','Middle Eastern',['lemon','feta'],{veg:1}),
+ mk('lemtacos','Charred lemon tacos','recipes/lemtacos',18,4,'Vegetarian','Beginner','Dinner','Mexican',['lemon'],{veg:1,df:1}),
+ mk('lembowl','Lemon herb grain bowl','recipes/lembowl',15,2,'Vegetarian','Beginner','Lunch','Middle Eastern',['lemon','chickpeas'],{veg:1}),
+ mk('lemtray','Lemony veg traybake','recipes/lemtray',20,4,'Vegetarian','Beginner','Dinner','',['lemon','feta'],{veg:1,gf:1}),
+ mk('greens','Spring greens & lemon','recipes/greens',16,2,'Vegan','Beginner','Lunch','',['lemon','spinach','peas'],{veg:1,vegan:1,gf:1,df:1}),
+ mk('soup','Lemon orzo soup','recipes/soup',20,4,'Vegetarian','Beginner','Dinner','Italian',['lemon','spinach'],{veg:1}),
 ];
 const byId=id=>R.find(r=>r.id===id);
 const meta=r=>`${r.min} min · Serves ${r.serves} · ${r.diet}`;
@@ -108,7 +108,7 @@ Object.assign(FULL,{
   [['Soften the veg','Dice the carrot and celery and soften in a little oil for 5 minutes.',['carrot','celery']],['Simmer','Add the stock and orzo and simmer for 9 minutes.',['stock','orzo']],['Wilt','Stir in the spinach for 1 minute.',['spinach']],['Finish','Add the lemon juice and serve with parmesan.',['lemon','parmesan']]],
   ['330','13 g','48 g','9 g','5 g','1.9 g'])});
 
-/* ---------- 24 more recipes (amounts per serving). Photos: img/recipes/<id>.jpg ---------- */
+/* ---------- 24 more recipes (amounts per serving). Photos: img/recipes/<id>.webp ---------- */
 const MF='Meat & fish',FZ='Frozen',BK='Bakery',SP='Spices & sauces';
 const AISLES=['Fresh produce','Meat & fish','Dairy & chilled','Frozen','Bakery','Pantry','Spices & sauces'];
 function add(id,title,min,serves,diet,skill,meal,cuisine,tags,flags,kcal,desc,hint,ing,pantry,steps,nut){

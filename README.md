@@ -59,14 +59,14 @@ img/            recipe photos + logo SVGs
 
 All 40 recipes live in `js/recipes.js` (data only; `js/app.js` is the logic). Amounts are per serving and scale with the servings stepper.
 
-**Photo slots.** The 24 newer recipes look for a photo at `img/recipes/<id>.jpg`. Until a file is there, the card shows a soft plate placeholder (`img/plate.svg`). To add a photo, save it as a landscape JPG (about 1200×900) with the recipe's id as the name, for example `img/recipes/shakshuka.jpg`. Ids: shakshuka, oats, pancakes, tofuscramble, huevos, hummus, quesadilla, bruschetta, salmonbowl, caesar, falafel, minestrone, curry, dal, paneer, chana, stirfry, padthai, katsu, lasagne, carbonara, enchiladas, tagine, salmontray.
+**Photos.** Every recipe has its own photo at `img/recipes/<id>.webp` (960×720, 4:3). Cook mode shows a photo for every step from `img/steps/<id>-<step>.webp` (960×768, 5:4); the last step uses the recipe photo. To replace one, save a landscape WebP with the recipe's id as the name. If a file is missing, the card shows a soft plate placeholder (`img/plate.svg`). The home hero, promo and About photos are `img/veg-box.webp`, `img/feast.webp` and `img/chopping.webp`.
 
 ## Recipe sources (for the copyright check)
 
 - **Recipe text.** Titles, descriptions, tips, ingredient lists and method steps were written from scratch for this project (by Claude, Dec 2026). They describe common home dishes (shakshuka, dal, carbonara and so on). Dish ideas and ingredient lists are not protected by copyright; the wording is original and not copied from any cookbook or website.
 - **Nutrition.** Calories, protein, carbs, fat, fibre and salt are rough per-serving estimates based on typical values for the ingredients, in the spirit of USDA FoodData Central (public domain, https://fdc.nal.usda.gov). They were not calculated ingredient by ingredient and should not be presented as exact.
 - **Cooking times and temperatures** are standard home-cooking values, not taken from a single source.
-- **Photos.** None included for the new recipes; you will supply your own. Check the licence of any photo you add.
+- **Photos.** All recipe and site photos are AI-generated for this project (Figma AI, Gemini 3.1 Flash Lite Image, Dec 2026). They show the dish idea, not a cooked and photographed recipe.
 
 ## Run locally
 

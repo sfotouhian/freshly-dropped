@@ -78,7 +78,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({...S,saved:[...S.sa
 
 /* ---------- shared pieces ---------- */
 const card=(r,tag,al=!tag&&clash(r.id)[0])=>`<div class="card" role="link" tabindex="0" data-open="${r.id}">
- <div class="ph"><img src="img/${r.img}.jpg" alt="" loading="lazy"></div>
+ <div class="ph"><img src="img/${r.img}.webp" alt="" loading="lazy"></div>
  ${tag?`<span class="sticker lime tag">${tag}</span>`:al?`<span class="sticker pink tag">Contains ${al.toLowerCase()}</span>`:''}
  <button class="heart${S.saved.has(r.id)?' on':''}" data-save="${r.id}" aria-label="${S.saved.has(r.id)?'Remove from':'Save to'} favourites" aria-pressed="${S.saved.has(r.id)}">${ic('heart')}</button>
  <div class="bd"><div class="labell">${esc(r.title)}</div><div class="meta">${ic('clock')}${esc(meta(r))}</div></div></div>`;
@@ -104,14 +104,14 @@ function home(){return `
   <div class="row"><a class="btn pri" href="checkout.html">Get your first box</a><button class="btn" data-go="recipes" data-reset="1">Browse recipes</button></div>
   <form class="search" id="homesearch" role="search">${ic('search')}<input id="homeq" placeholder="Search recipes, ingredients…" aria-label="Search recipes"><button type="submit" aria-label="Search">${ic('sliders')}</button></form>
   <p class="hand">psst – no sign-up needed to browse ${ic('back','i inl down')}</p></div>
- <div class="herophoto"><img src="img/veg-box.jpg" alt="A green box overflowing with fresh vegetables"></div></div></section>
+ <div class="herophoto"><img src="img/veg-box.webp" alt="A green box overflowing with fresh vegetables"></div></div></section>
 <section class="wrap sec"><h2 class="h2" style="margin-bottom:24px">Quick picks</h2>
  <div class="tiles">${PICKS.map((p,i)=>`<button class="tile" style="background:${p[3]}" data-pick="${i}">${ic(p[2])}<span class="h3">${p[0]}</span><span class="cap">${p[1]}</span></button>`).join('')}</div></section>
 <section class="wrap sec" id="week"><div class="sechd"><h2 class="h2">This week's drop</h2><button class="btn ghost" data-go="recipes" data-reset="1">See all</button></div>
  <div class="grid4">${R.filter(r=>r.week).map((r,i)=>card(r,i?'':r.min+' min')).join('')}</div></section>
 <section class="wrap sec"><div class="promo"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
  <span class="sticker pink">New here?</span><h2 class="h2">50% off your first box</h2><p class="bodyl">Use code FRESH50 at checkout. Skip or cancel any week.</p><a class="btn" href="checkout.html?code=FRESH50">Claim offer</a></div>
- <div class="ph"><img src="img/feast.jpg" alt="Bowls of curry and tacos on a pink table" loading="lazy"></div></div></section>
+ <div class="ph"><img src="img/feast.webp" alt="Tacos, salad and roasted vegetables shared on one table" loading="lazy"></div></div></section>
 <section class="wrap sec" id="seasonal"><div class="sechd"><h2 class="h2">Seasonal winter warmers</h2><button class="btn ghost" data-go="recipes" data-reset="1">See all</button></div>
  <div class="grid4">${R.filter(r=>r.season).map(r=>card(r)).join('')}</div></section>
 <section class="wrap sec" id="how"><h2 class="h2" style="margin-bottom:24px">How it works</h2><div class="steps">
@@ -151,7 +151,7 @@ function resetFilters(){S.q='';S.page=1;Object.values(S.f).forEach(s=>s.clear())
 /* ---------- Recipe page ---------- */
 function recipe(id){const r=byId(id)||R[0],F=FULL[r.id],sv=S.serv[r.id]||4,saved=S.saved.has(r.id);
  const top=`<section class="wrap" style="margin-top:24px"><button class="btn ghost" data-go="recipes">${ic('back')}Back to recipes</button>
- <div class="rtop"><div class="rphoto"><img src="img/${r.img}.jpg" alt="${esc(r.title)}"></div>
+ <div class="rtop"><div class="rphoto"><img src="img/${r.img}.webp" alt="${esc(r.title)}"></div>
  <div class="rinfo">${F&&F.sticker?`<span class="sticker">${F.sticker}</span>`:''}<h1 class="h1">${esc(F?F.title:r.title)}</h1>
   <div class="row" style="gap:10px">${(F?F.chips:[r.min+' min',r.skill,r.diet]).map(c=>`<span class="chip static">${esc(c)}</span>`).join('')}</div>
   <p class="bodyl">${esc(F?F.desc:'')}</p>
@@ -175,7 +175,7 @@ function openModal(id){modalId=id;drawModal();$('#scrim').classList.add('show');
 function closeModal(){modalId=null;$('#scrim').classList.remove('show');$('#scrim').innerHTML='';document.body.style.overflow=''}
 function drawModal(){const id=modalId,F=FULL[id],r=byId(id),sv=S.serv[id],have=S.have[id],n=F.ing.filter(g=>!have.has(g[0])).length;
  $('#scrim').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mhd"><h2 class="h3" id="mt">Add to your shopping list</h2><button class="ibtn" data-close="1" aria-label="Close">${ic('x')}</button></div>
- <div class="mrec"><div class="th"><img src="img/${r.img}.jpg" alt=""></div><div><div class="labell">${esc(r.title)}</div><div style="margin-top:8px">${stepper(id,sv)}</div></div></div>
+ <div class="mrec"><div class="th"><img src="img/${r.img}.webp" alt=""></div><div><div class="labell">${esc(r.title)}</div><div style="margin-top:8px">${stepper(id,sv)}</div></div></div>
  <p class="cap muted">Already have something at home? Mark it and we leave it off your list.</p>
  <div style="margin-top:12px">${F.ing.map(g=>{const h=have.has(g[0]);return `<div class="prow${h?' have':''}"><div><div class="label nm">${g[2]}</div><div class="cap muted">for: ${esc(r.title)}</div></div><span class="q" data-q="${id}:${g[0]}">${qty(g,sv)}</span><span>${chip('I have it',h,`data-have="${g[0]}"`)}</span></div>`}).join('')}</div>
  <div class="mfoot"><button class="btn" data-close="1">Cancel</button><button class="btn pri" data-madd="1" ${n?'':'disabled'}>Add ${n} item${n===1?'':'s'} to list</button></div></div>`}
@@ -199,7 +199,7 @@ function list(){
   ${groups.filter(g=>g[1].length).map(([t,is])=>`<div class="aisle"><div class="ah"><h2 class="h3">${esc(t)}</h2><span class="cap muted acount">${is.filter(i=>!S.done.has(i.key)).length} to buy</span></div>${is.map(row).join('')}</div>`).join('')}
   ${inB.length?`<div class="aisle"><div class="ah"><h2 class="h3">In basket · ${inB.length}</h2><button class="btn ghost" data-basket="${inB.length}" aria-expanded="${S.basketOpen}">${S.basketOpen?'Hide':`Show ${inB.length} item${inB.length>1?'s':''}`}</button></div><div id="bitems" ${S.basketOpen?'':'hidden'}>${inB.map(row).join('')}</div></div>`:''}
   <div class="listend"><div><h2 class="h3">All done?</h2><p id="lendt">${toBuy?`${toBuy} item${toBuy>1?'s':''} still to buy. `:'Everything is in the basket. '}Finishing clears this list – you can undo it</p></div><button class="btn pri" data-finish="1">Finish shopping</button></div></div>
-  <aside class="side"><div class="panel"><h2 class="h3">Recipes in this list</h2>${S.list.map(rid=>{const r=byId(rid);return `<div class="srec"><div class="th"><img src="img/${r.img}.jpg" alt=""></div><div><div class="label">${esc(r.title)}</div><div style="margin-top:6px">${stepper(rid,S.serv[rid])}</div></div><button class="ibtn sm rm" data-rmrec="${rid}" aria-label="Remove ${esc(r.title)} from the list">${ic('x')}</button></div>`}).join('')}
+  <aside class="side"><div class="panel"><h2 class="h3">Recipes in this list</h2>${S.list.map(rid=>{const r=byId(rid);return `<div class="srec"><div class="th"><img src="img/${r.img}.webp" alt=""></div><div><div class="label">${esc(r.title)}</div><div style="margin-top:6px">${stepper(rid,S.serv[rid])}</div></div><button class="ibtn sm rm" data-rmrec="${rid}" aria-label="Remove ${esc(r.title)} from the list">${ic('x')}</button></div>`}).join('')}
    <button class="btn ghost" data-go="recipes" style="margin-top:16px">+ Add another recipe</button></div>
    <div class="order"><h2 class="h3">Skip the shop?</h2><p class="muted" style="margin:8px 0 16px;color:var(--plum)">Get ${S.list.length>1?`these ${S.list.length} recipes`:'this recipe'} delivered, every ingredient pre-measured, on the day you choose.</p><a class="btn pri" href="checkout.html?from=list">Order these as a box</a></div></aside></div></section>`}
 
@@ -227,13 +227,13 @@ function about(){return `
 <section class="ahero"><div class="wrap"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:24px"><span class="sticker lime">About us</span>
  <h1 class="display" style="font-size:64px;line-height:68px">We drop the shopping. You keep the fun</h1>
  <p class="bodyl">Fresh, pre-measured ingredients and easy recipes, so healthy home cooking fits into real weeks: for first-timers, families and food nerds alike.</p>
- <a class="btn lime" href="checkout.html">Get your first box</a></div><div class="ph"><img src="img/feast.jpg" alt="A table full of colourful dishes"></div></div></section>
+ <a class="btn lime" href="checkout.html">Get your first box</a></div><div class="ph"><img src="img/feast.webp" alt="A table full of colourful dishes"></div></div></section>
 <section class="wrap sec"><h2 class="h2" style="margin-bottom:24px">What we stand for</h2><div class="grid3 values">
  ${[['bag','Fresh & local','Seasonal produce from partner farms, packed within 24 hours','var(--lime)'],['clock','Simple, never boring','Most recipes take 15–40 minutes, with a photo for every step','var(--sunny)'],['heart','Better together','Recipes made for sharing at the family table','var(--pink)']]
  .map(v=>`<div class="tile" style="background:${v[3]}">${ic(v[0])}<span class="h3">${v[1]}</span><span class="cap">${v[2]}</span></div>`).join('')}</div></section>
 <section class="wrap sec"><h2 class="h2" style="margin-bottom:24px">In numbers</h2><div class="grid4 nums">
  ${[['120+','recipes to choose from'],['25 min','average cooking time'],['14','partner farms'],['0','food-waste goal']].map(n=>`<div><b>${n[0]}</b><span class="cap muted">${n[1]}</span></div>`).join('')}</div></section>
-<section class="wrap sec team"><div class="ph"><img src="img/chopping.jpg" alt="Hands chopping spring onions on a wooden board" loading="lazy"></div>
+<section class="wrap sec team"><div class="ph"><img src="img/chopping.webp" alt="Chopped parsley, spring onions and a red pepper on a wooden board" loading="lazy"></div>
  <div><h2 class="h2">The people behind the box</h2><p class="bodyl" style="margin:16px 0">Chefs, growers and a few very honest taste-testers. Every recipe is cooked in a normal home kitchen before it goes in the box, so if it works for us on a Tuesday, it works for you.</p><p class="hand">tested on real Tuesdays</p></div></section>
 <section class="wrap sec" id="faq"><h2 class="h2" style="margin-bottom:24px">Questions</h2><div class="faq">
  ${FAQ.map((f,i)=>`<div class="qa${i?'':' open'}"><button class="q" aria-expanded="${!i}" aria-controls="qa${i}">${f[0]}<span class="pm"><svg class="i" viewBox="0 0 24 24"><path class="v" d="M12 5v14"/><path d="M5 12h14"/></svg></span></button><div class="a" id="qa${i}" role="region"><div><p>${f[1]}</p></div></div></div>`).join('')}</div></section>
@@ -276,7 +276,7 @@ const field=(id,label,val='',o={})=>`<label class="field${errs[id]?' bad':''}"><
 const cbx=(name,label,on)=>`<label class="cbx"><input type="checkbox" name="${name}"${on?' checked':''}><span class="box">${ic('tick')}</span><span>${label}</span></label>`;
 function summary(){const o=O(),t=totals();return `<aside class="panel sum"><h2 class="h3">Your box</h2>
  <div class="srow"><span>${o.n} recipes × ${o.people} people</span><b>${t.serv} servings</b></div>
- ${o.box.map(id=>{const r=byId(id);return `<div class="srec"><div class="th"><img src="img/${r.img}.jpg" alt=""></div><div><div class="label">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${o.people} servings</div></div></div>`}).join('')}
+ ${o.box.map(id=>{const r=byId(id);return `<div class="srec"><div class="th"><img src="img/${r.img}.webp" alt=""></div><div><div class="label">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${o.people} servings</div></div></div>`}).join('')}
  ${step==='payment'?`<div class="sdel">${ic('clock')}<span>${fmtD(firstDrop())}, ${o.slot} · ${esc(o.addr.street||'')}, ${esc(o.addr.city||'')}</span></div>`:''}
  <hr><div class="srow"><span>Box (${t.serv} × ${eur(PRICE[o.n])})</span><b>${eur(t.sub)}</b></div>
  ${t.off?`<div class="srow"><span>First-box offer · ${o.code}</span><b class="leaf">−${eur(t.off)}</b></div>`:''}
@@ -288,7 +288,7 @@ function cPlan(){const o=O();return `<div class="chd"><h1 class="h1">Choose your
  <div class="grp"><h2 class="h3">How many people?</h2><div class="row" style="gap:12px">${[2,4,6].map(p=>chip(p+' people',o.people===p,`data-people="${p}"`)).join('')}</div></div>
  <div class="grp"><h2 class="h3">Recipes per week</h2><div class="popts" role="radiogroup" aria-label="Recipes per week">${[2,3,4,5].map(n=>`<button class="popt${o.n===n?' on':''}" role="radio" aria-checked="${o.n===n}" data-plan="${n}"><span class="rad">${ic('tick')}</span>${n===3?'<span class="sticker">Popular</span>':''}<span class="h3">${n} recipes</span><span class="label">${eur(PRICE[n])} per serving</span><span class="cap">${n*o.people} servings a week</span></button>`).join('')}</div></div>
  <div class="grp"><h2 class="h3">Your recipes this week</h2><p class="muted">${S.list.length?'Recipes from your shopping list come first. ':''}Swap any of them.</p>
- ${o.box.map((id,i)=>{const r=byId(id);return `<div class="brow"><div class="th"><img src="img/${r.img}.jpg" alt=""></div><div style="flex:1"><div class="labell">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${esc(r.diet)} · ${esc(r.skill)}</div></div><button class="btn ghost" data-swap="${i}">Swap</button></div>`}).join('')}</div>`}
+ ${o.box.map((id,i)=>{const r=byId(id);return `<div class="brow"><div class="th"><img src="img/${r.img}.webp" alt=""></div><div style="flex:1"><div class="labell">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${esc(r.diet)} · ${esc(r.skill)}</div></div><button class="btn ghost" data-swap="${i}">Swap</button></div>`}).join('')}</div>`}
 function cAccount(){const o=O();
  if(o.email)return `<div class="chd"><h1 class="h1">You’re signed in</h1><p class="bodyl muted">As ${esc(o.email)}</p></div><div class="row"><a class="btn pri" href="checkout.html?step=delivery">Continue to delivery</a><button class="btn ghost" data-signout="1">Not you? Use another email</button></div>`;
  return `<div class="chd"><h1 class="h1">${loginMode?'Log in':'Create your account'}</h1><p class="bodyl muted">${loginMode?'Welcome back. Log in to use your saved details.':'So we can deliver your box. You can skip or pause any week later.'}</p></div>
@@ -395,12 +395,12 @@ function cook(){const r=byId(rid),F=FULL[rid];
  const bar=right=>`<section class="wrap cbar"><div class="row"><a class="btn sm" href="recipe.html?id=${rid}">Exit cook mode</a><span class="label">${esc(title)} · ${sv} servings</span></div><span class="cap muted">${right}</span></section>`;
  if(ck<0){const timers=F.steps.reduce((a,s)=>a+stepMins(s),0);
   return `<section class="wrap" style="margin-top:24px"><a class="btn ghost" href="recipe.html?id=${rid}">${ic('back')}Back to recipe</a>
-  <div class="cstep"><div class="cphoto"><img src="img/${r.img}.jpg" alt="${esc(title)}"></div><div class="cdet"><p class="hand">ready, set, cook</p><h1 class="h1">${esc(title)}</h1><p class="label muted">${r.min} min · ${r.skill} · ${sv} servings · ${n} steps</p>
+  <div class="cstep"><div class="cphoto"><img src="img/${r.img}.webp" alt="${esc(title)}"></div><div class="cdet"><p class="hand">ready, set, cook</p><h1 class="h1">${esc(title)}</h1><p class="label muted">${r.min} min · ${r.skill} · ${sv} servings · ${n} steps</p>
    <div class="panel cready"><div class="row" style="justify-content:space-between"><h2 class="h3">Get these ready</h2><span class="cap muted" id="rdycount">${ready.size} of ${F.ing.length} ready</span></div>
     <div class="rgrid">${F.ing.map(g=>cbx('rdy-'+g[0],`${esc(qty(g,sv))} ${esc(g[1])}`,ready.has(g[0]))).join('')}</div></div>
    <div class="row"><button class="btn pri" data-ck="0">Start cooking</button><span class="cap muted">Your screen stays on while you cook</span></div></div></div></section>
   <section class="wrap sec" style="margin-top:64px"><h2 class="h2">The plan</h2><p class="muted" style="margin:8px 0 24px">${n} steps · about ${timers} minutes of timers. Tap a step to jump to it</p>${pills}</section>`}
- if(ck>=n)return bar(`All ${n} steps done`)+`<section class="wrap">${pills}</section><section class="wrap cdone"><div class="dph"><img src="img/${r.img}.jpg" alt="${esc(title)}"></div><p class="hand">nailed it</p><h1 class="h1">Dinner’s served</h1><p class="bodyl muted">You cooked ${esc(title)} for ${sv}. Enjoy</p>
+ if(ck>=n)return bar(`All ${n} steps done`)+`<section class="wrap">${pills}</section><section class="wrap cdone"><div class="dph"><img src="img/${r.img}.webp" alt="${esc(title)}"></div><p class="hand">nailed it</p><h1 class="h1">Dinner’s served</h1><p class="bodyl muted">You cooked ${esc(title)} for ${sv}. Enjoy</p>
   <div class="labell">How did it go?</div><div class="row" style="gap:12px;justify-content:center">${['Loved it','It was OK','Not for us'].map(x=>chip(x,S.rated[rid]===x,`data-rate="${x}"`)).join('')}</div>
   <div class="row" style="justify-content:center"><button class="btn" data-save="${rid}">${S.saved.has(rid)?'Saved to favourites':'Save to favourites'}</button><a class="btn pri" href="recipes.html">Cook another recipe</a></div>
   <a class="btn ghost" href="recipe.html?id=${rid}">Back to recipe</a></section>`;
@@ -408,7 +408,7 @@ function cook(){const r=byId(rid),F=FULL[rid];
  const next=ck<n-1?`<button class="cnext" data-ck="${ck+1}"><span><span class="cap">Up next · Step ${ck+2}</span><span class="h3">${esc(F.steps[ck+1][0])}</span></span><span class="go">${ic('back')}</span></button>`
   :`<button class="cnext" data-ck="${n}"><span><span class="cap">Last step</span><span class="h3">Finish – dinner’s served</span></span><span class="go">${ic('back')}</span></button>`;
  return bar(`Step ${ck+1} of ${n} · use <kbd>${ic('back','i inl')}</kbd><kbd>${ic('back','i inl fwd')}</kbd> keys`)+`<section class="wrap"><div class="calarm" role="alert"${tmr.alarm?'':' hidden'}>${ic('clock')}<span><b>Time’s up:</b> ${esc(s[0])}. Stop the alarm or add a minute</span></div>${pills}</section>
- <section class="wrap cstep"><div class="cphoto"><img src="img/${r.img}.jpg" alt=""></div><div class="cdet"><span class="sticker lime">Step ${ck+1} of ${n}</span><h1 class="h1">${esc(s[0])}</h1><p class="bodyl">${esc(s[1])}</p>
+ <section class="wrap cstep"><div class="cphoto"><img src="img/${ck<n-1?`steps/${rid}-${ck+1}`:r.img}.webp" alt=""></div><div class="cdet"><span class="sticker lime">Step ${ck+1} of ${n}</span><h1 class="h1">${esc(s[0])}</h1><p class="bodyl">${esc(s[1])}</p>
   ${ings.length?`<div><div class="cap muted">For this step · tap when it’s in</div><div class="row" style="gap:12px;margin-top:12px">${ings.map(g=>chip(`${qty(g,sv)} ${g[1]}`,cin.has(g[0]),`data-cin="${g[0]}"`)).join('')}</div></div>`:''}</div></section>
  <section class="wrap crow${m?'':' notimer'}">${timerCard(s)}<div class="cside">${next}${F.cooktip&&ck===tipStep(F)?`<p class="ctip hand">${esc(F.cooktip)}</p>`:''}<div><button class="btn" data-ck="${ck-1}">${ic('back')}${ck?'Previous step':'Back to overview'}</button></div></div></section>`}
 let wake=null;const keepAwake=()=>navigator.wakeLock?.request('screen').then(w=>wake=w,()=>{});
@@ -417,7 +417,7 @@ let wake=null;const keepAwake=()=>navigator.wakeLock?.request('screen').then(w=>
 function finishShop(){hideToast();const {items}=listItems();S.lastShop={list:[...S.list],done:[...S.done],basket:[...S.basket],count:items.length};S.list=[];S.done.clear();S.basket.clear();render();scrollTo(0,0)}
 function shopDone(){const L=S.lastShop;return `<section class="wrap shopdone"><span class="okbadge">${ic('tick')}</span><p class="hand">nice one</p><h1 class="h1">Shop done</h1>
  <p class="bodyl muted">${L.count} items for ${L.list.length} recipe${L.list.length>1?'s':''}. Ready to cook?</p><button class="btn ghost" data-undoshop="1">Undo – bring my list back</button>
- <div class="cookcards">${L.list.map(id=>{const r=byId(id);return `<div class="panel cc"><div class="ph"><img src="img/${r.img}.jpg" alt=""></div><div class="labell">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${S.serv[id]||4} servings</div><a class="btn pri full" href="cook.html?id=${id}">Start cook mode</a></div>`}).join('')}</div>
+ <div class="cookcards">${L.list.map(id=>{const r=byId(id);return `<div class="panel cc"><div class="ph"><img src="img/${r.img}.webp" alt=""></div><div class="labell">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${S.serv[id]||4} servings</div><a class="btn pri full" href="cook.html?id=${id}">Start cook mode</a></div>`}).join('')}</div>
  <button class="btn" data-newlist="1">Start a new list</button></section>`}
 const shareLink=()=>new URL('list.html?l='+encodeURIComponent(S.list.map(id=>id+'.'+S.serv[id]).join(',')),location.href).href;
 function listText(){const {items}=listItems();return 'Our shopping list (Freshly Dropped)\n'+items.filter(i=>!S.basket.has(i.key)).map(i=>`- ${i.name}: ${i.q}`).join('\n')+'\n\nOpen it: '+shareLink()}
@@ -529,7 +529,7 @@ function account(){const p=PLACED();
   <div class="panel needhand"><div class="labell">Need a hand?</div><p class="cap">Delivery facts, answers and a way to reach us</p><a class="btn sm" href="help.html">Visit Help</a></div></aside>
  <div class="apanel">${{deliveries:aDeliveries,plan:aPlan,details:aDetails,prefs:aPrefs}[aTab]()}</div></div></section>`}
 
-function recTile(id,i,swap){const r=byId(id);return `<div class="rtile"><div class="th"><img src="img/${r.img}.jpg" alt=""></div><div style="flex:1"><div class="labell">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${PLACED().people} servings</div></div>${swap?`<button class="btn ghost sm" data-aswap="${i}">Swap</button>`:''}</div>`}
+function recTile(id,i,swap){const r=byId(id);return `<div class="rtile"><div class="th"><img src="img/${r.img}.webp" alt=""></div><div style="flex:1"><div class="labell">${esc(r.title)}</div><div class="cap muted">${r.min} min · ${PLACED().people} servings</div></div>${swap?`<button class="btn ghost sm" data-aswap="${i}">Swap</button>`:''}</div>`}
 function aEditor(d){const p=PLACED();
  if(aEdit==='recipes'){const ids=picksFor(d);return `<div class="aedit"><div class="labell">Recipes for ${fmtD(d)}</div><div class="rtiles col">${ids.map((id,i)=>recTile(id,i,true)).join('')}</div>
   <div class="row"><button class="btn pri" data-adone="recipes">Save recipes</button><button class="btn ghost" data-adone="cancel">Cancel</button></div></div>`}
